@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Providers } from "@/components/providers";
+import { FixMateDemoRoot } from "@/components/fixmate-demo-root";
 import "./globals.css";
-import "./reference-home.css";
 
 const title = "FixMate — Trusted repair help, one click away";
 const description = "Find trusted device and home appliance repair professionals. Follow every repair step and pay only after the work is complete.";
@@ -32,8 +31,9 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#1d2340", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#2563eb", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><body><Providers>{children}</Providers></body></html>;
+  void children;
+  return <html lang="en" suppressHydrationWarning><body><FixMateDemoRoot /></body></html>;
 }
