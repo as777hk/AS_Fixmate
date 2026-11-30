@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ClipboardList, CreditCard, Search, ShieldCheck, Wrench } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About FixMate",
+  description: "Learn how FixMate helps customers find reviewed repair services, follow job progress and pay after a repair is completed.",
+  alternates: { canonical: "/about" },
+};
 
 const stages = [
   { label: "Requested", detail: "The customer sends a repair request.", tone: "requested" },
@@ -24,7 +31,6 @@ export default function AboutPage() {
         <p>A repair platform built around one idea: you should always know where your job is, and you pay only when it is done.</p>
       </div>
     </section>
-
     <section className="reference-flow-section">
       <div className="shell reference-flow-grid">
         <div className="reference-flow-copy">
@@ -41,7 +47,6 @@ export default function AboutPage() {
         </div>
       </div>
     </section>
-
     <section className="reference-roles-section">
       <div className="shell">
         <div className="section-heading">
@@ -60,7 +65,6 @@ export default function AboutPage() {
         </div>
       </div>
     </section>
-
     <section className="content-section">
       <div className="shell">
         <div className="trust-panel">
