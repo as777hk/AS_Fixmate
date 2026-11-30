@@ -6,7 +6,6 @@ import "./reference-home.css";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   metadataBase: new URL("https://as-fixmate.vercel.app"),
-  verification: { google: "googleae408a17cd9fd496.html" },
   title: { default: "FixMate — Trusted repair help, one click away", template: "%s | FixMate" },
   description: "Find trusted device and home appliance repair professionals. Follow every repair step and pay only after the work is complete.",
   applicationName: "FixMate",
