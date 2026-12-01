@@ -18,7 +18,7 @@ export function FixMateDemoRuntime() {
 
     const script = document.createElement("script");
     script.id = "fixmate-demo-runtime";
-    script.src = "/fixmate-demo.js?v=20261201-navbar-images-v2";
+    script.src = "/fixmate-demo.js?v=20261201-reviewer-avatars-v3";
     script.async = true;
     script.onload = () => { script.dataset.loaded = "true"; };
     script.onerror = () => {
