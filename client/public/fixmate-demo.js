@@ -1,19 +1,21 @@
 
-    // Image payloads from the supplied demo are stored as separate public assets.
-    const HERO_IMG = '/images/fixmate-hero.jpg';
-    const TECH_WORK_IMG = '/images/technician-work.jpg';
-    const HOME_APPLIANCE_IMG = '/images/home-appliance.jpg';
-    const IMG_SRV_103 = '/images/srv-103.jpg';
-    const IMG_SRV_104 = '/images/srv-104.jpg';
-    const IMG_SRV_105 = '/images/srv-105.jpg';
-    const IMG_SRV_106 = '/images/srv-106.jpg';
-    const IMG_SRV_107 = '/images/srv-107.jpg';
-    const IMG_SRV_108 = '/images/srv-108.jpg';
-    const IMG_SRV_109 = '/images/srv-109.jpg';
-    const IMG_SRV_110 = '/images/srv-110.jpg';
-    const IMG_SRV_111 = '/images/srv-111.jpg';
-    const IMG_SRV_112 = '/images/srv-112.jpg';
-    const IMG_SRV_113 = '/images/srv-113.jpg';
+    // Versioned local assets prevent stale browser/CDN copies after image updates.
+    const IMAGE_VERSION = '20261201-cards-nav-v2';
+    const imageAsset = path => `${path}?v=${IMAGE_VERSION}`;
+    const HERO_IMG = imageAsset('/images/fixmate-hero.jpg');
+    const TECH_WORK_IMG = imageAsset('/images/technician-work.jpg');
+    const HOME_APPLIANCE_IMG = imageAsset('/images/home-appliance.jpg');
+    const IMG_SRV_103 = imageAsset('/images/srv-103.jpg');
+    const IMG_SRV_104 = imageAsset('/images/srv-104.jpg');
+    const IMG_SRV_105 = imageAsset('/images/srv-105.jpg');
+    const IMG_SRV_106 = imageAsset('/images/srv-106.jpg');
+    const IMG_SRV_107 = imageAsset('/images/srv-107.jpg');
+    const IMG_SRV_108 = imageAsset('/images/srv-108.jpg');
+    const IMG_SRV_109 = imageAsset('/images/srv-109.jpg');
+    const IMG_SRV_110 = imageAsset('/images/srv-110.jpg');
+    const IMG_SRV_111 = imageAsset('/images/srv-111.jpg');
+    const IMG_SRV_112 = imageAsset('/images/srv-112.jpg');
+    const IMG_SRV_113 = imageAsset('/images/srv-113.jpg');
 
     const CATEGORIES = [
       'Smartphone',
@@ -60,22 +62,29 @@
     ];
 
     function resolveServiceCardImages(srv, usedImages) {
-      const categoryImages = CATEGORY_IMAGE_OPTIONS[srv.category] || [TECH_WORK_IMG];
-      const serviceSpecific = SERVICE_IMAGE_BY_ID[String(srv._id)];
-      const suppliedImage = typeof srv.image === 'string' ? srv.image.trim() : '';
-      let src = suppliedImage || serviceSpecific || categoryImages[0] || TECH_WORK_IMG;
-      let fallback = serviceSpecific || categoryImages.find(image => image !== src) || categoryImages[0] || TECH_WORK_IMG;
+      // One render-list owns one image pool. Each card reserves BOTH its main
+      // image and its fallback, so no later card can reuse either photo.
+      const claimedImages = usedImages || new Set();
+      const serviceId = String(srv?._id || srv?.id || '');
+      const serviceSpecific = SERVICE_IMAGE_BY_ID[serviceId];
+      const categoryImages = CATEGORY_IMAGE_OPTIONS[srv?.category] || [];
+      const suppliedImage = typeof srv?.image === 'string' ? srv.image.trim() : '';
+      const candidates = Array.from(new Set([
+        serviceSpecific,
+        ...categoryImages,
+        ...ALL_SERVICE_IMAGES,
+        suppliedImage
+      ].filter(Boolean)));
 
-      if (usedImages) {
-        if (usedImages.has(src)) {
-          const candidates = [serviceSpecific, ...categoryImages, ...ALL_SERVICE_IMAGES].filter(Boolean);
-          const nextUnique = candidates.find(image => !usedImages.has(image));
-          if (nextUnique) src = nextUnique;
-        }
-        usedImages.add(src);
-      }
+      const placeholder = '/images/repair-placeholder.svg';
+      const src = candidates.find(image => !claimedImages.has(image)) || placeholder;
+      claimedImages.add(src);
 
-      if (fallback === src) fallback = ALL_SERVICE_IMAGES.find(image => image !== src) || src;
+      const fallback = candidates.find(image =>
+        image !== src && !claimedImages.has(image)
+      ) || placeholder;
+
+      if (fallback !== placeholder) claimedImages.add(fallback);
       return { src, fallback };
     }
 
@@ -1077,20 +1086,11 @@
     // ============================================================================
     function syncHeaderAndTheme() {
       const root = document.documentElement;
-      const isAdmin = state.currentUser?.role === 'admin';
+      try {
+        const savedTheme = localStorage.getItem('fixmate_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') state.theme = savedTheme;
+      } catch (error) {}
 
-      // Keep public/customer/technician views in Light mode. Restore the saved
-      // Admin preference whenever an Admin session becomes active.
-      if (isAdmin && lastThemeAdminAccess !== true) {
-        try {
-          const savedTheme = localStorage.getItem('fixmate_theme');
-          if (savedTheme === 'dark' || savedTheme === 'light') state.theme = savedTheme;
-        } catch (error) {}
-      } else if (!isAdmin) {
-        // Non-admin roles retain the original Night/Dark appearance.
-        state.theme = 'dark';
-      }
-      lastThemeAdminAccess = isAdmin;
       const darkMode = state.theme === 'dark';
       root.classList.toggle('dark', darkMode);
       document.body?.classList.toggle('dark', darkMode);
@@ -1102,29 +1102,20 @@
         document.body.style.colorScheme = darkMode ? 'dark' : 'light';
         document.body.style.backgroundColor = darkMode ? '#020617' : '#f8fafc';
       }
+
       document.getElementById('iconSun')?.classList.toggle('hidden', !darkMode);
       document.getElementById('iconMoon')?.classList.toggle('hidden', darkMode);
       const themeButton = document.getElementById('btnThemeToggle');
       if (themeButton) {
-        themeButton.disabled = !isAdmin;
-        themeButton.setAttribute('aria-disabled', String(!isAdmin));
-        themeButton.setAttribute('aria-label', isAdmin
-          ? (darkMode ? 'Switch to light mode' : 'Switch to dark mode')
-          : 'Day/Night mode is under construction and available to Admin only');
+        themeButton.disabled = false;
+        themeButton.removeAttribute('aria-disabled');
+        themeButton.setAttribute('aria-label', darkMode ? 'Switch to light mode' : 'Switch to dark mode');
         themeButton.setAttribute('aria-pressed', String(darkMode));
-        themeButton.title = isAdmin
-          ? (darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode')
-          : 'Under Construction — available to Admin only';
-        themeButton.classList.toggle('opacity-50', !isAdmin);
-        themeButton.classList.toggle('cursor-not-allowed', !isAdmin);
-        themeButton.classList.toggle('hover:bg-slate-100', isAdmin);
-        themeButton.classList.toggle('dark:hover:bg-slate-700', isAdmin);
+        themeButton.title = darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        themeButton.classList.remove('opacity-50', 'cursor-not-allowed');
+        themeButton.classList.add('hover:bg-slate-100', 'dark:hover:bg-slate-700');
       }
-      const themeNotice = document.getElementById('themeUnderConstructionLabel');
-      if (themeNotice) {
-        themeNotice.classList.toggle('hidden', isAdmin);
-        themeNotice.setAttribute('aria-hidden', String(isAdmin));
-      }
+      document.getElementById('themeUnderConstructionLabel')?.remove();
 
       // Route badge
       const badge = document.getElementById('currentRouteBadge');
@@ -1145,22 +1136,34 @@
         }
       }
 
-      // Active route highlight on Navbar
-      const mapBtn = [
+      // Active route highlight on desktop and mobile navigation.
+      const routeLinks = [
         { id: 'navLinkHome', match: r => r === '/' },
         { id: 'navLinkServices', match: r => r.startsWith('/services') },
         { id: 'navLinkAbout', match: r => r === '/about' },
         { id: 'navLinkBlog', match: r => r === '/blog' },
         { id: 'navLinkContact', match: r => r === '/contact' },
-        { id: 'navLinkDashboardMain', match: r => r.startsWith('/dashboard') }
+        { id: 'navLinkDashboardMain', match: r => r.startsWith('/dashboard') },
+        { id: 'mobLinkHome', match: r => r === '/' },
+        { id: 'mobLinkServices', match: r => r.startsWith('/services') },
+        { id: 'mobLinkAbout', match: r => r === '/about' },
+        { id: 'mobLinkBlog', match: r => r === '/blog' },
+        { id: 'mobLinkContact', match: r => r === '/contact' },
+        { id: 'mobLinkDashboard', match: r => r.startsWith('/dashboard') }
       ];
-      mapBtn.forEach(item => {
+      routeLinks.forEach(item => {
         const el = document.getElementById(item.id);
         if (!el) return;
-        if (item.match(state.route)) {
-          el.className = 'nav-route-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400 transition-colors';
+        const active = item.match(state.route);
+        el.setAttribute('aria-current', active ? 'page' : 'false');
+        if (item.id.startsWith('mob')) {
+          el.className = active
+            ? 'nav-mobile-route-btn block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
+            : 'nav-mobile-route-btn block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
         } else {
-          el.className = 'nav-route-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+          el.className = active
+            ? 'nav-route-btn px-3.5 py-2 rounded-full text-sm font-bold bg-blue-50 text-blue-700 ring-1 ring-blue-100 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-900 transition-colors'
+            : 'nav-route-btn px-3.5 py-2 rounded-full text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
         }
       });
 
@@ -5224,6 +5227,19 @@
       document.getElementById('navLinkAbout')?.addEventListener('click', () => navigate('/about'));
       document.getElementById('navLinkBlog')?.addEventListener('click', () => navigate('/blog'));
       document.getElementById('navLinkContact')?.addEventListener('click', () => navigate('/contact'));
+      document.getElementById('navBtnBookRepair')?.addEventListener('click', () => navigate('/services'));
+      document.getElementById('mobBtnBookRepair')?.addEventListener('click', () => {
+        document.getElementById('mobileNavDrawer')?.classList.add('hidden');
+        navigate('/services');
+      });
+      document.getElementById('mobBtnSignIn')?.addEventListener('click', () => {
+        document.getElementById('mobileNavDrawer')?.classList.add('hidden');
+        navigate('/sign-in');
+      });
+      document.getElementById('mobBtnSignUp')?.addEventListener('click', () => {
+        document.getElementById('mobileNavDrawer')?.classList.add('hidden');
+        navigate('/sign-up');
+      });
       document.getElementById('navLinkDashboardMain')?.addEventListener('click', () => {
         navigate(getRoleDashboardRoute(state.currentUser));
       });
@@ -5243,18 +5259,12 @@
         navigate(getRoleDashboardRoute(state.currentUser));
       });
 
-      // Reliable delegated theme toggle: the navbar shell stays mounted while views rerender.
+      // The global theme control works for guests and every signed-in role.
       document.addEventListener('click', event => {
         const target = event.target;
         const toggle = target instanceof Element ? target.closest('#btnThemeToggle') : null;
         if (!toggle) return;
         event.preventDefault();
-        if (state.currentUser?.role !== 'admin') {
-          state.theme = 'dark';
-          syncHeaderAndTheme();
-          showToast('Day/Night mode is under construction and currently available to Admin only.', 'warning');
-          return;
-        }
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('fixmate_theme', state.theme); } catch (error) {}
         saveState();
