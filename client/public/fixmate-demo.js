@@ -1150,6 +1150,8 @@
         { id: 'navLinkHome', match: r => r === '/' },
         { id: 'navLinkServices', match: r => r.startsWith('/services') },
         { id: 'navLinkAbout', match: r => r === '/about' },
+        { id: 'navLinkBlog', match: r => r === '/blog' },
+        { id: 'navLinkContact', match: r => r === '/contact' },
         { id: 'navLinkDashboardMain', match: r => r.startsWith('/dashboard') }
       ];
       mapBtn.forEach(item => {
