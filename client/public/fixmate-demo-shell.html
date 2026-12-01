@@ -21,125 +21,123 @@
     </div>
   </div>
 
-  <!-- STICKY PUBLIC / GLOBAL NAVBAR -->
-  <header class="sticky top-0 z-40 glass-nav bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo (Same style & size on every page) -->
-      <div class="flex items-center gap-3">
-        <button id="navBrandBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
-          <img src="/fixmate-brand-icon.svg?v=3" alt="FixMate" class="w-10 h-10 rounded-xl shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform" />
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">Fix<span class="text-blue-600 dark:text-blue-400">Mate</span></span>
-              <span class="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">BD</span>
-            </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none">Verified Repair Platform</p>
-          </div>
+  <!-- GLOBAL RESPONSIVE NAVBAR -->
+  <style>
+    @media (max-width: 1279px) {
+      #navLoggedOutBox, #navLoggedInBox, #navBtnBookRepair { display: none !important; }
+    }
+    @media (min-width: 1280px) {
+      #navLoggedOutBox.flex:not(.hidden) { display: flex !important; }
+      #navLoggedInBox:not(.hidden) { display: block !important; }
+    }
+  </style>
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <div class="flex shrink-0 items-center">
+        <button id="navBrandBtn" type="button" aria-label="FixMate home" class="group flex items-center gap-3 text-left">
+          <img src="/fixmate-brand-icon.svg?v=4" alt="FixMate" class="h-11 w-11 rounded-2xl shadow-md shadow-blue-600/20 transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105" />
+          <span class="min-w-0">
+            <span class="flex items-center gap-1.5">
+              <span class="font-display text-[21px] font-extrabold tracking-tight text-slate-950 dark:text-white">Fix<span class="text-blue-600 dark:text-blue-400">Mate</span></span>
+              <span class="rounded-md border border-blue-200 bg-blue-50 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-blue-700 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300">BD</span>
+            </span>
+            <span class="mt-0.5 block text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400">REPAIR. TRACK. PAY AFTER.</span>
+          </span>
         </button>
       </div>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1">
-        <button id="navLinkHome" type="button" class="nav-route-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
-          Home
-        </button>
-        <button id="navLinkServices" type="button" class="nav-route-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
-          Services
-        </button>
-        <button id="navLinkAbout" type="button" class="nav-route-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">
-          How It Works / About
-        </button>
-        <button id="navLinkBlog" type="button" class="nav-route-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">Blog</button>
-        <button id="navLinkContact" type="button" class="nav-route-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors">Contact</button>
-        <button id="navLinkDashboardMain" type="button" class="nav-route-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors hidden">
-          Dashboard
-        </button>
+      <!-- Desktop primary navigation -->
+      <nav aria-label="Main navigation" class="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/90 p-1 dark:border-slate-800 dark:bg-slate-900/80 lg:flex">
+        <button id="navLinkHome" type="button" class="nav-route-btn rounded-full px-3.5 py-2 text-sm font-semibold transition-colors">Home</button>
+        <button id="navLinkServices" type="button" class="nav-route-btn rounded-full px-3.5 py-2 text-sm font-semibold transition-colors">Services</button>
+        <button id="navLinkAbout" type="button" class="nav-route-btn rounded-full px-3.5 py-2 text-sm font-semibold transition-colors">How It Works</button>
+        <button id="navLinkBlog" type="button" class="nav-route-btn rounded-full px-3.5 py-2 text-sm font-semibold transition-colors">Blog</button>
+        <button id="navLinkContact" type="button" class="nav-route-btn rounded-full px-3.5 py-2 text-sm font-semibold transition-colors">Contact</button>
+        <button id="navLinkDashboardMain" type="button" class="nav-route-btn hidden rounded-full px-3.5 py-2 text-sm font-semibold transition-colors">Dashboard</button>
       </nav>
 
-      <!-- Right Actions: Theme toggle + Auth State -->
-      <div class="flex items-center gap-2.5">
+      <!-- Theme, booking CTA and account actions -->
+      <div class="flex shrink-0 items-center gap-2">
         <span id="currentRouteBadge" class="hidden">/</span>
-
-        <!-- Dark Mode Toggle (Optional Req #5) -->
-        <button id="btnThemeToggle" type="button" disabled aria-disabled="true" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 opacity-50 cursor-not-allowed transition-colors" title="Under Construction — available to Admin only">
-          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="btnThemeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-700 dark:hover:bg-slate-800" title="Switch theme">
+          <svg id="iconSun" class="hidden h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
           </svg>
-          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="iconMoon" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <span id="themeUnderConstructionLabel" class="sm:inline-flex items-center rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-800" role="status">Under Construction · Admin only</span>
 
-        <!-- Logged Out Buttons -->
-        <div id="navLoggedOutBox" class="hidden items-center gap-2">
-          <button id="navBtnSignIn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            Sign In
-          </button>
-          <button id="navBtnSignUp" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-600/20 transition-all">
-            Sign Up
-          </button>
+        <button id="navBtnBookRepair" type="button" class="hidden items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-700 xl:inline-flex">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+          Book a Repair
+        </button>
+
+        <div id="navLoggedOutBox" class="hidden items-center gap-1.5">
+          <button id="navBtnSignIn" type="button" class="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Sign In</button>
+          <button id="navBtnSignUp" type="button" class="rounded-xl border border-blue-600 bg-white px-3.5 py-2.5 text-sm font-bold text-blue-700 transition-colors hover:bg-blue-50 dark:border-blue-500 dark:bg-slate-950 dark:text-blue-300 dark:hover:bg-blue-950/50">Sign Up</button>
         </div>
 
-        <!-- Logged In User Avatar + Dropdown -->
-        <div id="navLoggedInBox" class="relative">
-          <button id="btnUserDropdown" type="button" class="flex items-center gap-2.5 p-1 pr-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-400 transition-all">
-            <img id="navUserAvatar" src="" alt="User Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-600" />
-            <div class="hidden sm:block text-left">
-              <p id="navUserName" class="text-xs font-bold text-slate-800 dark:text-slate-100 leading-tight"></p>
-              <span id="navUserRoleBadge" class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.2 rounded"></span>
-            </div>
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
-            </svg>
+        <div id="navLoggedInBox" class="relative hidden">
+          <button id="btnUserDropdown" type="button" aria-label="Open account menu" class="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 transition-colors hover:border-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-700">
+            <img id="navUserAvatar" src="" alt="User Avatar" class="h-9 w-9 rounded-full border border-slate-200 object-cover dark:border-slate-600" />
+            <span class="hidden max-w-[118px] text-left sm:block">
+              <span id="navUserName" class="block truncate text-xs font-bold leading-tight text-slate-800 dark:text-slate-100"></span>
+              <span id="navUserRoleBadge" class="mt-0.5 inline-flex rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider"></span>
+            </span>
+            <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
           </button>
 
-          <!-- User Dropdown Menu -->
-          <div id="userDropdownMenu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 py-2 z-50">
-            <div class="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800">
-              <div class="flex items-center justify-between">
-                <p id="dropUserName" class="text-sm font-bold text-slate-900 dark:text-white truncate"></p>
-                <span id="dropUserRole" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full"></span>
+          <div id="userDropdownMenu" class="absolute right-0 z-50 mt-2 hidden w-64 rounded-2xl border border-slate-200 bg-white py-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+            <div class="border-b border-slate-100 px-4 py-2.5 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <p id="dropUserName" class="truncate text-sm font-bold text-slate-900 dark:text-white"></p>
+                <span id="dropUserRole" class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"></span>
               </div>
-              <p id="dropUserEmail" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"></p>
+              <p id="dropUserEmail" class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400"></p>
             </div>
             <div class="py-1">
-              <button id="dropBtnDashboard" type="button" class="w-full px-4 py-2 text-left text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <button id="dropBtnDashboard" type="button" class="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800">
+                <svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
                 Role Dashboard
               </button>
-              <button id="dropBtnProfile" type="button" class="w-full px-4 py-2 text-left text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <button id="dropBtnProfile" type="button" class="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800">
+                <svg class="h-4 w-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 Update Profile
               </button>
             </div>
-            <div class="border-t border-slate-100 dark:border-slate-800 pt-1">
-              <button id="dropBtnSignOut" type="button" class="w-full px-4 py-2 text-left text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <div class="border-t border-slate-100 pt-1 dark:border-slate-800">
+              <button id="dropBtnSignOut" type="button" class="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                 Sign Out
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Mobile Hamburger Menu Button -->
-        <button id="btnMobileMenu" type="button" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+        <button id="btnMobileMenu" type="button" aria-label="Open navigation menu" aria-controls="mobileNavDrawer" aria-expanded="false" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 lg:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Collapsible Mobile Menu -->
-    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1.5">
-      <button id="mobLinkHome" type="button" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Home</button>
-      <button id="mobLinkServices" type="button" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Browse Services</button>
-      <button id="mobLinkAbout" type="button" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">How It Works</button>
-      <button id="mobLinkBlog" type="button" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Blog</button>
-      <button id="mobLinkContact" type="button" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contact</button>
-      <button id="mobLinkDashboard" type="button" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800">Go to Dashboard</button>
+    <!-- Mobile navigation -->
+    <div id="mobileNavDrawer" class="hidden border-t border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-950 lg:hidden">
+      <nav aria-label="Mobile navigation" class="mx-auto flex max-w-7xl flex-col gap-1">
+        <button id="mobLinkHome" type="button" class="nav-mobile-route-btn block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold">Home</button>
+        <button id="mobLinkServices" type="button" class="nav-mobile-route-btn block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold">Services</button>
+        <button id="mobLinkAbout" type="button" class="nav-mobile-route-btn block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold">How It Works</button>
+        <button id="mobLinkBlog" type="button" class="nav-mobile-route-btn block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold">Blog & Repair Guides</button>
+        <button id="mobLinkContact" type="button" class="nav-mobile-route-btn block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold">Contact Support</button>
+        <button id="mobLinkDashboard" type="button" class="nav-mobile-route-btn hidden w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold">Dashboard</button>
+        <div class="mt-3 grid grid-cols-1 gap-2 border-t border-slate-200 pt-3 dark:border-slate-800 sm:grid-cols-3">
+          <button id="mobBtnBookRepair" type="button" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700">Book a Repair</button>
+          <button id="mobBtnSignIn" type="button" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">Sign In</button>
+          <button id="mobBtnSignUp" type="button" class="rounded-xl border border-blue-600 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-700 dark:border-blue-700 dark:bg-blue-950/40 dark:text-blue-300">Sign Up</button>
+        </div>
+      </nav>
     </div>
   </header>
 
