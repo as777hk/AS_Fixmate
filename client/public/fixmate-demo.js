@@ -88,6 +88,20 @@
       return { src, fallback };
     }
 
+    // Resolve the real profile photo for each customer who left a review.
+    // The initials remain underneath as a graceful fallback if an image URL fails.
+    function getReviewerProfile(review) {
+      const reviewer = (state.users || []).find(user =>
+        (review?.customerEmail && user.email === review.customerEmail) ||
+        (review?.customerName && user.name === review.customerName)
+      );
+      const name = review?.customerName || reviewer?.name || 'FixMate Customer';
+      const image = review?.customerImage || review?.userImage || review?.image || reviewer?.image || '';
+      const initials = name.trim().split(/\\s+/).filter(Boolean).slice(0, 2)
+        .map(part => part.charAt(0)).join('').toUpperCase() || 'FM';
+      return { name, image, initials };
+    }
+
     const INITIAL_STATE = {
       theme: 'light',
       route: '/',
@@ -1322,6 +1336,8 @@
     // 5.1 HOME PAGE (/)
     // ----------------------------------------------------------------------------
     function renderHomePage() {
+      const reviewerNadia = getReviewerProfile({ customerName: 'Nadia Islam', customerEmail: 'nadia@fixmate.com' });
+      const reviewerRafiq = getReviewerProfile({ customerName: 'Engr. Rafiqul Hasan', customerEmail: 'rafiq.tech@fixmate.com' });
       // Dynamic Featured Services: 6 latest where approvalStatus: 'approved' and isAvailable: true (.sort({ createdAt: -1 }).limit(6))
       const featured = state.services
         .filter(s => s.approvalStatus === 'approved' && s.isAvailable === true)
@@ -1522,7 +1538,10 @@
                   </p>
                 </div>
                 <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-extrabold" aria-label="Nadia Islam">NI</div>
+                  <div class="relative w-10 h-10 shrink-0 rounded-full overflow-hidden bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-extrabold" role="img" aria-label="${escapeHtml(reviewerNadia.name)}">
+                    <span>${escapeHtml(reviewerNadia.initials)}</span>
+                    ${reviewerNadia.image ? `<img src="${escapeHtml(reviewerNadia.image)}" alt="${escapeHtml(reviewerNadia.name)}" loading="lazy" decoding="async" onerror="this.remove()" class="absolute inset-0 w-full h-full rounded-full object-cover" />` : ''}
+                  </div>
                   <div>
                     <p class="text-xs font-bold text-slate-900 dark:text-white">Nadia Islam</p>
                     <p class="text-[11px] text-slate-500">Verified Customer • Dhanmondi, Dhaka</p>
@@ -1538,7 +1557,10 @@
                   </p>
                 </div>
                 <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-extrabold" aria-label="Engr. Rafiqul Hasan">RH</div>
+                  <div class="relative w-10 h-10 shrink-0 rounded-full overflow-hidden bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-extrabold" role="img" aria-label="${escapeHtml(reviewerRafiq.name)}">
+                    <span>${escapeHtml(reviewerRafiq.initials)}</span>
+                    ${reviewerRafiq.image ? `<img src="${escapeHtml(reviewerRafiq.image)}" alt="${escapeHtml(reviewerRafiq.name)}" loading="lazy" decoding="async" onerror="this.remove()" class="absolute inset-0 w-full h-full rounded-full object-cover" />` : ''}
+                  </div>
                   <div>
                     <p class="text-xs font-bold text-slate-900 dark:text-white">Engr. Rafiqul Hasan <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] ml-1">PRO</span></p>
                     <p class="text-[11px] text-slate-500">Verified Technician • Multiplan, Dhaka</p>
@@ -1859,15 +1881,24 @@
                   <p class="text-sm text-slate-500 dark:text-slate-400">No written reviews yet for this service. Customers can submit a 1–5 star rating once a booking is completed and paid.</p>
                 ` : `
                   <div class="space-y-4">
-                    ${reviews.map(r => `
-                      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700">
-                        <div class="flex items-center justify-between mb-1.5">
-                          <span class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(r.customerName)}</span>
-                          <span class="text-amber-500 font-bold text-xs">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} (${r.rating}/5)</span>
+                    ${reviews.map(r => {
+                      const reviewer = getReviewerProfile(r);
+                      return `
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700">
+                          <div class="flex items-center justify-between gap-3 mb-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                              <div class="relative w-10 h-10 shrink-0 overflow-hidden rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-extrabold" role="img" aria-label="${escapeHtml(reviewer.name)}">
+                                <span>${escapeHtml(reviewer.initials)}</span>
+                                ${reviewer.image ? `<img src="${escapeHtml(reviewer.image)}" alt="${escapeHtml(reviewer.name)}" loading="lazy" decoding="async" onerror="this.remove()" class="absolute inset-0 w-full h-full rounded-full object-cover" />` : ''}
+                              </div>
+                              <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(reviewer.name)}</span>
+                            </div>
+                            <span class="text-amber-500 font-bold text-xs whitespace-nowrap">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} (${r.rating}/5)</span>
+                          </div>
+                          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">"${escapeHtml(r.review)}"</p>
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">"${escapeHtml(r.review)}"</p>
-                      </div>
-                    `).join('')}
+                      `;
+                    }).join('')}
                   </div>
                 `}
               </div>
