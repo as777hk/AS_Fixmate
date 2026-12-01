@@ -1172,6 +1172,10 @@
         if (state.currentUser) dashNavBtn.classList.remove('hidden');
         else dashNavBtn.classList.add('hidden');
       }
+      const mobileDashboardLink = document.getElementById('mobLinkDashboard');
+      mobileDashboardLink?.classList.toggle('hidden', !state.currentUser);
+      document.getElementById('mobileGuestActions')?.classList.toggle('hidden', Boolean(state.currentUser));
+      document.getElementById('mobileUserActions')?.classList.toggle('hidden', !state.currentUser);
 
       // Auth box state
       const loggedOutBox = document.getElementById('navLoggedOutBox');
@@ -5247,7 +5251,9 @@
       // Mobile menu
       const mobDrawer = document.getElementById('mobileNavDrawer');
       document.getElementById('btnMobileMenu')?.addEventListener('click', () => {
+        const willOpen = mobDrawer?.classList.contains('hidden');
         mobDrawer?.classList.toggle('hidden');
+        document.getElementById('btnMobileMenu')?.setAttribute('aria-expanded', String(Boolean(willOpen)));
       });
       document.getElementById('mobLinkHome')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/'); });
       document.getElementById('mobLinkServices')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/services'); });
@@ -5297,6 +5303,21 @@
       });
       document.getElementById('dropBtnSignOut')?.addEventListener('click', async () => {
         dropMenu?.classList.add('hidden');
+        try {
+          await fetch('/api/auth/sign-out', { method: 'POST', credentials: 'include' });
+        } catch (error) {
+          console.warn('FixMate sign-out request:', error);
+        }
+        activeApiToken = '';
+        authMode = 'none';
+        state.currentUser = null;
+        saveState();
+        showToast('Signed out successfully.', 'info');
+        navigate('/sign-in');
+      });
+      document.getElementById('mobBtnSignOut')?.addEventListener('click', async () => {
+        document.getElementById('mobileNavDrawer')?.classList.add('hidden');
+        document.getElementById('btnMobileMenu')?.setAttribute('aria-expanded', 'false');
         try {
           await fetch('/api/auth/sign-out', { method: 'POST', credentials: 'include' });
         } catch (error) {
