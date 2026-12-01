@@ -1,19 +1,19 @@
 
     // Image payloads from the supplied demo are stored as separate public assets.
-    const HERO_IMG = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/fixmate-hero.jpg';
-    const TECH_WORK_IMG = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/technician-work.jpg';
-    const HOME_APPLIANCE_IMG = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/home-appliance.jpg';
-    const IMG_SRV_103 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-103.jpg';
-    const IMG_SRV_104 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-104.jpg';
-    const IMG_SRV_105 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-105.jpg';
-    const IMG_SRV_106 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-106.jpg';
-    const IMG_SRV_107 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-107.jpg';
-    const IMG_SRV_108 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-108.jpg';
-    const IMG_SRV_109 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-109.jpg';
-    const IMG_SRV_110 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-110.jpg';
-    const IMG_SRV_111 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-111.jpg';
-    const IMG_SRV_112 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-112.jpg';
-    const IMG_SRV_113 = 'https://raw.githubusercontent.com/as777hk/Fixmate/f99681d84d1e6a1ef676831cccd3e98a54fffbc8/client/public/images/srv-113.jpg';
+    const HERO_IMG = 'https://fixmate-dusky.vercel.app/images/fixmate-hero.jpg';
+    const TECH_WORK_IMG = 'https://fixmate-dusky.vercel.app/images/technician-work.jpg';
+    const HOME_APPLIANCE_IMG = 'https://fixmate-dusky.vercel.app/images/home-appliance.jpg';
+    const IMG_SRV_103 = 'https://fixmate-dusky.vercel.app/images/srv-103.jpg';
+    const IMG_SRV_104 = 'https://fixmate-dusky.vercel.app/images/srv-104.jpg';
+    const IMG_SRV_105 = 'https://fixmate-dusky.vercel.app/images/srv-105.jpg';
+    const IMG_SRV_106 = 'https://fixmate-dusky.vercel.app/images/srv-106.jpg';
+    const IMG_SRV_107 = 'https://fixmate-dusky.vercel.app/images/srv-107.jpg';
+    const IMG_SRV_108 = 'https://fixmate-dusky.vercel.app/images/srv-108.jpg';
+    const IMG_SRV_109 = 'https://fixmate-dusky.vercel.app/images/srv-109.jpg';
+    const IMG_SRV_110 = 'https://fixmate-dusky.vercel.app/images/srv-110.jpg';
+    const IMG_SRV_111 = 'https://fixmate-dusky.vercel.app/images/srv-111.jpg';
+    const IMG_SRV_112 = 'https://fixmate-dusky.vercel.app/images/srv-112.jpg';
+    const IMG_SRV_113 = 'https://fixmate-dusky.vercel.app/images/srv-113.jpg';
 
     const CATEGORIES = [
       'Smartphone',
@@ -1008,6 +1008,19 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function navigateToHomeSection(sectionId) {
+      const scrollToTarget = () => {
+        const target = document.getElementById(sectionId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      if (state.route !== '/') {
+        navigate('/');
+        window.setTimeout(scrollToTarget, 120);
+      } else {
+        scrollToTarget();
+      }
+    }
+
     function getRoleDashboardRoute(user) {
       if (!user) return '/sign-in';
       if (user.role === 'admin') return '/dashboard/admin';
@@ -1191,7 +1204,7 @@
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full">
           <!-- Uniform Height Image Container -->
           <div class="relative h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
-            <img src="${escapeHtml(srv.image)}" alt="${escapeHtml(srv.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <img loading="lazy" decoding="async" src="${escapeHtml(srv.image)}" alt="${escapeHtml(srv.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             <div class="absolute top-3 left-3 flex items-center gap-1.5">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-white shadow-sm">
                 ${catMeta.icon} ${escapeHtml(srv.category)}
@@ -1309,7 +1322,7 @@
               <!-- Hero Photo Card -->
               <div class="lg:col-span-5">
                 <div class="relative rounded-3xl overflow-hidden border-2 border-slate-700/80 shadow-2xl bg-slate-800">
-                  <img src="${HERO_IMG}" alt="FixMate Dhaka Precision Technician" class="w-full h-[360px] object-cover" />
+                  <img fetchpriority="high" decoding="async" src="${HERO_IMG}" alt="FixMate Dhaka Precision Technician" class="w-full h-[360px] object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
                   <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/92 backdrop-blur-md border border-slate-700/80 shadow-xl">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -1454,7 +1467,7 @@
                   </p>
                 </div>
                 <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Nadia" class="w-10 h-10 rounded-full object-cover" />
+                  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Nadia" class="w-10 h-10 rounded-full object-cover" />
                   <div>
                     <p class="text-xs font-bold text-slate-900 dark:text-white">Nadia Islam</p>
                     <p class="text-[11px] text-slate-500">Verified Customer • Dhanmondi, Dhaka</p>
@@ -1470,7 +1483,7 @@
                   </p>
                 </div>
                 <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Rafiq" class="w-10 h-10 rounded-full object-cover" />
+                  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Rafiq" class="w-10 h-10 rounded-full object-cover" />
                   <div>
                     <p class="text-xs font-bold text-slate-900 dark:text-white">Engr. Rafiqul Hasan <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] ml-1">PRO</span></p>
                     <p class="text-[11px] text-slate-500">Verified Technician • Multiplan, Dhaka</p>
@@ -1479,7 +1492,81 @@
               </div>
             </div>
           </div>
+        </section>        
+        <!-- 5. FIXMATE BLOG / REPAIR GUIDES -->
+        <section id="blog" class="scroll-mt-24 bg-slate-50 dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">FixMate Insights</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Repair Tips & Practical Guides</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-2xl">Helpful advice to protect your devices, choose the right technician and make confident repair decisions.</p>
+              </div>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">From the FixMate team</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-4"><span class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-lg">📱</span> Device care</div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Before You Book: 5 Checks for a Reliable Phone Repair</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Ask about the diagnosis, replacement parts, warranty, technician experience and final testing before handing over your device.</p>
+                <p class="mt-5 text-xs font-semibold text-slate-400">SMARTPHONE REPAIR · 5 MIN READ</p>
+              </article>
+              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-4"><span class="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-950 flex items-center justify-center text-lg">❄️</span> Home appliances</div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">AC Warning Signs You Should Not Ignore</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Weak cooling, unusual noise, water leaks and rising energy use can signal that your air conditioner needs a professional check.</p>
+                <p class="mt-5 text-xs font-semibold text-slate-400">AC MAINTENANCE · 4 MIN READ</p>
+              </article>
+              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-4"><span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-lg">✓</span> Customer guide</div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Why Paying After the Repair Makes a Difference</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Know how clear requests, repair-stage updates, an agreed final bill and secure checkout help keep the process transparent.</p>
+                <p class="mt-5 text-xs font-semibold text-slate-400">SAFE REPAIRS · 3 MIN READ</p>
+              </article>
+            </div>
+            <div class="mt-8 text-center">
+              <button id="blogExploreServicesBtn" type="button" class="inline-flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors">Explore Repair Services →</button>
+            </div>
+          </div>
         </section>
+
+        <!-- 6. CONTACT FIXMATE -->
+        <section id="contact" class="scroll-mt-24 bg-white dark:bg-slate-900 py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Contact & Support</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Need Help With a Repair?</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-3 max-w-xl leading-relaxed">Talk to the FixMate support team about service coverage, booking steps or an existing repair request. We will help point you in the right direction.</p>
+                <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                  <a href="tel:+8801711489210" class="inline-flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-bold text-white transition-colors">Call Support</a>
+                  <a href="mailto:support@fixmate.com.bd" class="inline-flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 px-5 py-3 text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-blue-500 transition-colors">Email FixMate</a>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="tel:+8801711489210" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 hover:border-blue-400 transition-colors">
+                  <span class="text-xl">☎</span>
+                  <h3 class="mt-3 font-display font-bold text-base text-slate-900 dark:text-white">Phone</h3>
+                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">+880 1711-489210</p>
+                  <p class="mt-2 text-xs text-slate-400">24/7 Helpline</p>
+                </a>
+                <a href="mailto:support@fixmate.com.bd" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 hover:border-blue-400 transition-colors">
+                  <span class="text-xl">✉</span>
+                  <h3 class="mt-3 font-display font-bold text-base text-slate-900 dark:text-white">Email</h3>
+                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 break-all">support@fixmate.com.bd</p>
+                  <p class="mt-2 text-xs text-slate-400">Send us your question</p>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Level%204%2C%20House%2018%2C%20Road%2027%2C%20Dhanmondi%2C%20Dhaka%201209%2C%20Bangladesh" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 hover:border-blue-400 transition-colors">
+                  <span class="text-xl">📍</span>
+                  <h3 class="mt-3 font-display font-bold text-base text-slate-900 dark:text-white">FixMate Support Office</h3>
+                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Level 4, House 18, Road 27, Dhanmondi, Dhaka 1209, Bangladesh</p>
+                  <p class="mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400">View location on map ↗</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
       `;
     }
 
@@ -1724,7 +1811,7 @@
             <div class="lg:col-span-8 space-y-6">
               <div class="rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div class="relative h-72 sm:h-96 w-full bg-slate-900">
-                  <img src="${escapeHtml(srv.image)}" alt="${escapeHtml(srv.title)}" class="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src="${escapeHtml(srv.image)}" alt="${escapeHtml(srv.title)}" class="w-full h-full object-cover" />
                   <div class="absolute top-4 left-4 flex flex-wrap gap-2">
                     <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-slate-900 shadow">${escapeHtml(srv.category)}</span>
                     <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow">${escapeHtml(srv.serviceMode)}</span>
@@ -1812,7 +1899,7 @@
               <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Verified Technician Summary</h3>
                 <div class="flex items-center gap-3.5 mb-4">
-                  <img src="${escapeHtml(tech.image)}" alt="${escapeHtml(tech.name)}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 dark:border-slate-700" />
+                  <img loading="lazy" decoding="async" src="${escapeHtml(tech.image)}" alt="${escapeHtml(tech.name)}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 dark:border-slate-700" />
                   <div>
                     <div class="flex items-center gap-1.5">
                       <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">${escapeHtml(tech.name)}</h4>
@@ -2193,7 +2280,7 @@
             <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm sticky top-20">
               <!-- User Profile Mini Header in Sidebar -->
               <div class="flex items-center gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
-                <img src="${escapeHtml(u.image)}" alt="${escapeHtml(u.name)}" class="w-11 h-11 rounded-xl object-cover border border-slate-200 dark:border-slate-700" />
+                <img loading="lazy" decoding="async" src="${escapeHtml(u.image)}" alt="${escapeHtml(u.name)}" class="w-11 h-11 rounded-xl object-cover border border-slate-200 dark:border-slate-700" />
                 <div class="min-w-0">
                   <div class="flex items-center gap-1">
                     <p class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(u.name)}</p>
@@ -2435,7 +2522,7 @@
                 <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
                   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="flex items-start gap-4">
-                      <img src="${escapeHtml(b.serviceImage)}" alt="${escapeHtml(b.serviceTitle)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-slate-700" />
+                      <img loading="lazy" decoding="async" src="${escapeHtml(b.serviceImage)}" alt="${escapeHtml(b.serviceTitle)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-slate-700" />
                       <div>
                         <div class="flex flex-wrap items-center gap-2 mb-1">
                           <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">Ticket #${escapeHtml(b.ticketNo || b._id)}</span>
@@ -2747,7 +2834,7 @@
                     <tr>
                       <td class="py-3.5 px-3">
                         <div class="flex items-center gap-3">
-                          <img src="${escapeHtml(s.image)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                          <img loading="lazy" decoding="async" src="${escapeHtml(s.image)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0" />
                           <div class="min-w-0">
                             <p class="font-bold text-slate-900 dark:text-white line-clamp-1">${escapeHtml(s.title)}</p>
                             <p class="text-xs text-slate-400">${escapeHtml(s.serviceArea)}</p>
@@ -2949,7 +3036,7 @@
                     <tr>
                       <td class="py-3.5 px-3">
                         <div class="flex items-center gap-3">
-                          <img src="${escapeHtml(u.image)}" alt="" class="w-9 h-9 rounded-full object-cover" />
+                          <img loading="lazy" decoding="async" src="${escapeHtml(u.image)}" alt="" class="w-9 h-9 rounded-full object-cover" />
                           <div>
                             <p class="font-bold text-slate-900 dark:text-white">${escapeHtml(u.name)}</p>
                             <p class="text-[11px] text-slate-400">${escapeHtml(u.area || 'Dhaka')}</p>
@@ -3020,7 +3107,7 @@
                   <tr class="${s.approvalStatus === 'pending' ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''}">
                     <td class="py-3.5 px-3">
                       <div class="flex items-center gap-3">
-                        <img src="${escapeHtml(s.image)}" alt="" class="w-11 h-11 rounded-xl object-cover shrink-0" />
+                        <img loading="lazy" decoding="async" src="${escapeHtml(s.image)}" alt="" class="w-11 h-11 rounded-xl object-cover shrink-0" />
                         <div>
                           <p class="font-bold text-slate-900 dark:text-white line-clamp-1">${escapeHtml(s.title)}</p>
                           <p class="text-xs text-slate-400">${escapeHtml(s.category)} • ${escapeHtml(s.serviceArea)}</p>
@@ -3171,7 +3258,7 @@
 
           <form id="updateProfileForm" class="space-y-4">
             <div class="flex items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-              <img id="profilePreviewImg" src="${escapeHtml(u.image)}" alt="" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 dark:border-slate-700" />
+              <img loading="lazy" decoding="async" id="profilePreviewImg" src="${escapeHtml(u.image)}" alt="" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 dark:border-slate-700" />
               <div class="flex-1">
                 <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Upload New Profile Photo (ImgBB API)</label>
                 <input id="profilePhotoInput" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700" />
@@ -4935,6 +5022,14 @@
     async function bootFixMateDemo() {
       if (window.__FIXMATE_DEMO_BOOTED__) return;
       window.__FIXMATE_DEMO_BOOTED__ = true;
+      if (!document.querySelector('link[data-fixmate-image-preconnect]')) {
+        const imagePreconnect = document.createElement('link');
+        imagePreconnect.rel = 'preconnect';
+        imagePreconnect.href = 'https://fixmate-dusky.vercel.app';
+        imagePreconnect.crossOrigin = 'anonymous';
+        imagePreconnect.setAttribute('data-fixmate-image-preconnect', 'true');
+        document.head.appendChild(imagePreconnect);
+      }
       // Remove obsolete test-only view buttons even when an older cached shell is served.
       document.querySelectorAll('button, [role="button"], a').forEach(control => {
         const label = (control.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
@@ -5040,6 +5135,8 @@
       document.getElementById('navLinkHome')?.addEventListener('click', () => navigate('/'));
       document.getElementById('navLinkServices')?.addEventListener('click', () => navigate('/services'));
       document.getElementById('navLinkAbout')?.addEventListener('click', () => navigate('/about'));
+      document.getElementById('navLinkBlog')?.addEventListener('click', () => navigateToHomeSection('blog'));
+      document.getElementById('navLinkContact')?.addEventListener('click', () => navigateToHomeSection('contact'));
       document.getElementById('navLinkDashboardMain')?.addEventListener('click', () => {
         navigate(getRoleDashboardRoute(state.currentUser));
       });
@@ -5052,6 +5149,8 @@
       document.getElementById('mobLinkHome')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/'); });
       document.getElementById('mobLinkServices')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/services'); });
       document.getElementById('mobLinkAbout')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/about'); });
+      document.getElementById('mobLinkBlog')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigateToHomeSection('blog'); });
+      document.getElementById('mobLinkContact')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigateToHomeSection('contact'); });
       document.getElementById('mobLinkDashboard')?.addEventListener('click', () => {
         mobDrawer?.classList.add('hidden');
         navigate(getRoleDashboardRoute(state.currentUser));
@@ -5154,6 +5253,7 @@
 
       // Code & Deploy Guide Modal
       document.getElementById('btnOpenCodeModal')?.addEventListener('click', openCodeAndDeployModal);
+      document.getElementById('blogExploreServicesBtn')?.addEventListener('click', () => navigate('/services'));
 
       // Reset Demo Data Button
       document.getElementById('btnResetDemoData')?.addEventListener('click', async () => {
