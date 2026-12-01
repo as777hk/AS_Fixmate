@@ -97,7 +97,7 @@
       );
       const name = review?.customerName || reviewer?.name || 'FixMate Customer';
       const image = review?.customerImage || review?.userImage || review?.image || reviewer?.image || '';
-      const initials = name.trim().split(/\\s+/).filter(Boolean).slice(0, 2)
+      const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2)
         .map(part => part.charAt(0)).join('').toUpperCase() || 'FM';
       return { name, image, initials };
     }
