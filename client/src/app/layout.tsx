@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   title: { default: title, template: "%s | FixMate" },
   description,
   applicationName: "FixMate",
-  icons: { icon: "/images/repair-placeholder.svg" },
+  icons: {
+    icon: [{ url: "/fixmate-brand-icon.svg?v=2", type: "image/svg+xml" }],
+    shortcut: ["/fixmate-brand-icon.svg?v=2"],
+  },
   openGraph: {
     title,
     description: "Clear repair requests, reviewed professionals and pay-after-service checkout.",
