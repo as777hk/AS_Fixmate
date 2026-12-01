@@ -1,19 +1,19 @@
 
     // Image payloads from the supplied demo are stored as separate public assets.
-    const HERO_IMG = 'https://fixmate-dusky.vercel.app/images/fixmate-hero.jpg';
-    const TECH_WORK_IMG = 'https://fixmate-dusky.vercel.app/images/technician-work.jpg';
-    const HOME_APPLIANCE_IMG = 'https://fixmate-dusky.vercel.app/images/home-appliance.jpg';
-    const IMG_SRV_103 = 'https://fixmate-dusky.vercel.app/images/srv-103.jpg';
-    const IMG_SRV_104 = 'https://fixmate-dusky.vercel.app/images/srv-104.jpg';
-    const IMG_SRV_105 = 'https://fixmate-dusky.vercel.app/images/srv-105.jpg';
-    const IMG_SRV_106 = 'https://fixmate-dusky.vercel.app/images/srv-106.jpg';
-    const IMG_SRV_107 = 'https://fixmate-dusky.vercel.app/images/srv-107.jpg';
-    const IMG_SRV_108 = 'https://fixmate-dusky.vercel.app/images/srv-108.jpg';
-    const IMG_SRV_109 = 'https://fixmate-dusky.vercel.app/images/srv-109.jpg';
-    const IMG_SRV_110 = 'https://fixmate-dusky.vercel.app/images/srv-110.jpg';
-    const IMG_SRV_111 = 'https://fixmate-dusky.vercel.app/images/srv-111.jpg';
-    const IMG_SRV_112 = 'https://fixmate-dusky.vercel.app/images/srv-112.jpg';
-    const IMG_SRV_113 = 'https://fixmate-dusky.vercel.app/images/srv-113.jpg';
+    const HERO_IMG = '/images/fixmate-hero.jpg';
+    const TECH_WORK_IMG = '/images/technician-work.jpg';
+    const HOME_APPLIANCE_IMG = '/images/home-appliance.jpg';
+    const IMG_SRV_103 = '/images/srv-103.jpg';
+    const IMG_SRV_104 = '/images/srv-104.jpg';
+    const IMG_SRV_105 = '/images/srv-105.jpg';
+    const IMG_SRV_106 = '/images/srv-106.jpg';
+    const IMG_SRV_107 = '/images/srv-107.jpg';
+    const IMG_SRV_108 = '/images/srv-108.jpg';
+    const IMG_SRV_109 = '/images/srv-109.jpg';
+    const IMG_SRV_110 = '/images/srv-110.jpg';
+    const IMG_SRV_111 = '/images/srv-111.jpg';
+    const IMG_SRV_112 = '/images/srv-112.jpg';
+    const IMG_SRV_113 = '/images/srv-113.jpg';
 
     const CATEGORIES = [
       'Smartphone',
@@ -33,6 +33,16 @@
       'TV': { icon: '📺', tagline: '4K QLED Backlight, T-Con & Panel Bonding', color: 'from-violet-500 to-fuchsia-600' },
       'Washing Machine': { icon: '🧺', tagline: 'Front-Load Drum Bearing & Drain Pump', color: 'from-emerald-500 to-teal-600' },
       'Electrical': { icon: '⚡', tagline: 'DB Board, IPS/UPS Wiring & Surge Fix', color: 'from-amber-500 to-orange-600' }
+    };
+
+    const CATEGORY_IMAGE_FALLBACK = {
+      'Smartphone': '/images/srv-113.jpg',
+      'Laptop & PC': '/images/srv-103.jpg',
+      'AC': '/images/srv-110.jpg',
+      'Refrigerator': '/images/srv-104.jpg',
+      'TV': '/images/srv-105.jpg',
+      'Washing Machine': '/images/srv-106.jpg',
+      'Electrical': '/images/srv-107.jpg'
     };
 
     const INITIAL_STATE = {
@@ -1194,7 +1204,10 @@
     // ============================================================================
     // 5. PAGE RENDERERS
     // ============================================================================
-    function renderServiceCard(srv) {
+    function renderServiceCard(srv, options = {}) {
+      const eager = options.eager === true;
+      const imageFallback = CATEGORY_IMAGE_FALLBACK[srv.category] || TECH_WORK_IMG;
+      const serviceImage = srv.image || imageFallback;
       const pro = isTechPro(srv.technicianEmail);
       const catMeta = CATEGORY_META[srv.category] || { icon: '🔧' };
       const modeCls = srv.serviceMode === 'Home Visit'
@@ -1204,7 +1217,7 @@
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full">
           <!-- Uniform Height Image Container -->
           <div class="relative h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
-            <img loading="lazy" decoding="async" src="${escapeHtml(srv.image)}" alt="${escapeHtml(srv.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <img loading="${eager ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${eager ? 'high' : 'auto'}" src="${escapeHtml(serviceImage)}" onerror="this.onerror=null;this.src='${imageFallback}'" alt="${escapeHtml(srv.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             <div class="absolute top-3 left-3 flex items-center gap-1.5">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-white shadow-sm">
                 ${catMeta.icon} ${escapeHtml(srv.category)}
@@ -1322,7 +1335,7 @@
               <!-- Hero Photo Card -->
               <div class="lg:col-span-5">
                 <div class="relative rounded-3xl overflow-hidden border-2 border-slate-700/80 shadow-2xl bg-slate-800">
-                  <img fetchpriority="high" decoding="async" src="${HERO_IMG}" alt="FixMate Dhaka Precision Technician" class="w-full h-[360px] object-cover" />
+                  <img loading="eager" fetchpriority="high" decoding="async" src="${HERO_IMG}" alt="FixMate Dhaka Precision Technician" class="w-full h-[360px] object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
                   <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/92 backdrop-blur-md border border-slate-700/80 shadow-xl">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -1359,7 +1372,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${featured.map(renderServiceCard).join('')}
+            ${featured.map((srv, index) => renderServiceCard(srv, { eager: index < 3 })).join('')}
           </div>
         </section>
 
@@ -1467,7 +1480,7 @@
                   </p>
                 </div>
                 <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Nadia" class="w-10 h-10 rounded-full object-cover" />
+                  <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-extrabold" aria-label="Nadia Islam">NI</div>
                   <div>
                     <p class="text-xs font-bold text-slate-900 dark:text-white">Nadia Islam</p>
                     <p class="text-[11px] text-slate-500">Verified Customer • Dhanmondi, Dhaka</p>
@@ -1483,7 +1496,7 @@
                   </p>
                 </div>
                 <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Rafiq" class="w-10 h-10 rounded-full object-cover" />
+                  <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-extrabold" aria-label="Engr. Rafiqul Hasan">RH</div>
                   <div>
                     <p class="text-xs font-bold text-slate-900 dark:text-white">Engr. Rafiqul Hasan <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] ml-1">PRO</span></p>
                     <p class="text-[11px] text-slate-500">Verified Technician • Multiplan, Dhaka</p>
@@ -5025,14 +5038,6 @@
     async function bootFixMateDemo() {
       if (window.__FIXMATE_DEMO_BOOTED__) return;
       window.__FIXMATE_DEMO_BOOTED__ = true;
-      if (!document.querySelector('link[data-fixmate-image-preconnect]')) {
-        const imagePreconnect = document.createElement('link');
-        imagePreconnect.rel = 'preconnect';
-        imagePreconnect.href = 'https://fixmate-dusky.vercel.app';
-        imagePreconnect.crossOrigin = 'anonymous';
-        imagePreconnect.setAttribute('data-fixmate-image-preconnect', 'true');
-        document.head.appendChild(imagePreconnect);
-      }
       // Remove obsolete test-only view buttons even when an older cached shell is served.
       document.querySelectorAll('button, [role="button"], a').forEach(control => {
         const label = (control.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
