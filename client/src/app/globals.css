@@ -106,7 +106,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
  * These remain available immediately from the local Next.js stylesheet and do
  * not depend on any browser-side CSS generator.
  */
-.hidden,
+/* Tailwind's own .hidden utility must stay in its utility layer so responsive
+   variants such as xl:flex and xl:hidden can override it at their breakpoints. */
 [hidden] {
   display: none !important;
 }
