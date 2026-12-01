@@ -35,15 +35,49 @@
       'Electrical': { icon: '⚡', tagline: 'DB Board, IPS/UPS Wiring & Surge Fix', color: 'from-amber-500 to-orange-600' }
     };
 
-    const CATEGORY_IMAGE_FALLBACK = {
-      'Smartphone': '/images/srv-113.jpg',
-      'Laptop & PC': '/images/srv-103.jpg',
-      'AC': '/images/srv-110.jpg',
-      'Refrigerator': '/images/srv-104.jpg',
-      'TV': '/images/srv-105.jpg',
-      'Washing Machine': '/images/srv-106.jpg',
-      'Electrical': '/images/srv-107.jpg'
+    // Prefer a dedicated photo for each seeded service. If API records reuse
+    // a generic image URL, the renderer selects a distinct local photo per card.
+    const SERVICE_IMAGE_BY_ID = {
+      srv_101: TECH_WORK_IMG, srv_102: HOME_APPLIANCE_IMG,
+      srv_103: IMG_SRV_103, srv_104: IMG_SRV_104, srv_105: IMG_SRV_105,
+      srv_106: IMG_SRV_106, srv_107: IMG_SRV_107, srv_108: IMG_SRV_108,
+      srv_109: IMG_SRV_109, srv_110: IMG_SRV_110, srv_111: IMG_SRV_111,
+      srv_112: IMG_SRV_112, srv_113: IMG_SRV_113
     };
+    const CATEGORY_IMAGE_OPTIONS = {
+      'Smartphone': [IMG_SRV_113, IMG_SRV_108, TECH_WORK_IMG],
+      'Laptop & PC': [IMG_SRV_103, IMG_SRV_109],
+      'AC': [IMG_SRV_110, HOME_APPLIANCE_IMG],
+      'Refrigerator': [IMG_SRV_104, IMG_SRV_111],
+      'TV': [IMG_SRV_105],
+      'Washing Machine': [IMG_SRV_106],
+      'Electrical': [IMG_SRV_107, IMG_SRV_112]
+    };
+    const ALL_SERVICE_IMAGES = [
+      TECH_WORK_IMG, HOME_APPLIANCE_IMG, IMG_SRV_103, IMG_SRV_104,
+      IMG_SRV_105, IMG_SRV_106, IMG_SRV_107, IMG_SRV_108,
+      IMG_SRV_109, IMG_SRV_110, IMG_SRV_111, IMG_SRV_112, IMG_SRV_113
+    ];
+
+    function resolveServiceCardImages(srv, usedImages) {
+      const categoryImages = CATEGORY_IMAGE_OPTIONS[srv.category] || [TECH_WORK_IMG];
+      const serviceSpecific = SERVICE_IMAGE_BY_ID[String(srv._id)];
+      const suppliedImage = typeof srv.image === 'string' ? srv.image.trim() : '';
+      let src = suppliedImage || serviceSpecific || categoryImages[0] || TECH_WORK_IMG;
+      let fallback = serviceSpecific || categoryImages.find(image => image !== src) || categoryImages[0] || TECH_WORK_IMG;
+
+      if (usedImages) {
+        if (usedImages.has(src)) {
+          const candidates = [serviceSpecific, ...categoryImages, ...ALL_SERVICE_IMAGES].filter(Boolean);
+          const nextUnique = candidates.find(image => !usedImages.has(image));
+          if (nextUnique) src = nextUnique;
+        }
+        usedImages.add(src);
+      }
+
+      if (fallback === src) fallback = ALL_SERVICE_IMAGES.find(image => image !== src) || src;
+      return { src, fallback };
+    }
 
     const INITIAL_STATE = {
       theme: 'light',
@@ -932,7 +966,7 @@
       }
 
       const exactRoutes = [
-        '/', '/services', '/about', '/sign-in', '/sign-up',
+        '/', '/services', '/about', '/blog', '/contact', '/sign-in', '/sign-up',
         '/payment/success', '/payment/cancel', '/dashboard/profile'
       ];
       const validDashboardRole = segments.length >= 2 &&
@@ -1206,8 +1240,7 @@
     // ============================================================================
     function renderServiceCard(srv, options = {}) {
       const eager = options.eager === true;
-      const imageFallback = CATEGORY_IMAGE_FALLBACK[srv.category] || TECH_WORK_IMG;
-      const serviceImage = srv.image || imageFallback;
+      const { src: serviceImage, fallback: imageFallback } = resolveServiceCardImages(srv, options.usedImages);
       const pro = isTechPro(srv.technicianEmail);
       const catMeta = CATEGORY_META[srv.category] || { icon: '🔧' };
       const modeCls = srv.serviceMode === 'Home Visit'
@@ -1372,7 +1405,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${featured.map((srv, index) => renderServiceCard(srv, { eager: index < 3 })).join('')}
+            ${(() => { const usedImages = new Set(); return featured.map((srv, index) => renderServiceCard(srv, { eager: index < 3, usedImages })).join(''); })()}
           </div>
         </section>
 
@@ -1506,77 +1539,21 @@
             </div>
           </div>
         </section>        
-        <!-- 5. FIXMATE BLOG / REPAIR GUIDES -->
-        <section id="blog" class="scroll-mt-24 bg-slate-50 dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 py-16">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">FixMate Insights</span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Repair Tips & Practical Guides</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-2xl">Helpful advice to protect your devices, choose the right technician and make confident repair decisions.</p>
-              </div>
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">From the FixMate team</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-4"><span class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-lg">📱</span> Device care</div>
-                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Before You Book: 5 Checks for a Reliable Phone Repair</h3>
-                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Ask about the diagnosis, replacement parts, warranty, technician experience and final testing before handing over your device.</p>
-                <p class="mt-5 text-xs font-semibold text-slate-400">SMARTPHONE REPAIR · 5 MIN READ</p>
-              </article>
-              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-4"><span class="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-950 flex items-center justify-center text-lg">❄️</span> Home appliances</div>
-                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">AC Warning Signs You Should Not Ignore</h3>
-                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Weak cooling, unusual noise, water leaks and rising energy use can signal that your air conditioner needs a professional check.</p>
-                <p class="mt-5 text-xs font-semibold text-slate-400">AC MAINTENANCE · 4 MIN READ</p>
-              </article>
-              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-4"><span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-lg">✓</span> Customer guide</div>
-                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Why Paying After the Repair Makes a Difference</h3>
-                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Know how clear requests, repair-stage updates, an agreed final bill and secure checkout help keep the process transparent.</p>
-                <p class="mt-5 text-xs font-semibold text-slate-400">SAFE REPAIRS · 3 MIN READ</p>
-              </article>
-            </div>
-            <div class="mt-8 text-center">
-              <button id="blogExploreServicesBtn" type="button" class="inline-flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors">Explore Repair Services →</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 6. CONTACT FIXMATE -->
-        <section id="contact" class="scroll-mt-24 bg-white dark:bg-slate-900 py-16">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Contact & Support</span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Need Help With a Repair?</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-3 max-w-xl leading-relaxed">Talk to the FixMate support team about service coverage, booking steps or an existing repair request. We will help point you in the right direction.</p>
-                <div class="mt-7 flex flex-col sm:flex-row gap-3">
-                  <a href="tel:+8801711489210" class="inline-flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-bold text-white transition-colors">Call Support</a>
-                  <a href="mailto:support@fixmate.com.bd" class="inline-flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 px-5 py-3 text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-blue-500 transition-colors">Email FixMate</a>
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a href="tel:+8801711489210" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 hover:border-blue-400 transition-colors">
-                  <span class="text-xl">☎</span>
-                  <h3 class="mt-3 font-display font-bold text-base text-slate-900 dark:text-white">Phone</h3>
-                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">+880 1711-489210</p>
-                  <p class="mt-2 text-xs text-slate-400">24/7 Helpline</p>
-                </a>
-                <a href="mailto:support@fixmate.com.bd" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 hover:border-blue-400 transition-colors">
-                  <span class="text-xl">✉</span>
-                  <h3 class="mt-3 font-display font-bold text-base text-slate-900 dark:text-white">Email</h3>
-                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 break-all">support@fixmate.com.bd</p>
-                  <p class="mt-2 text-xs text-slate-400">Send us your question</p>
-                </a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Level%204%2C%20House%2018%2C%20Road%2027%2C%20Dhanmondi%2C%20Dhaka%201209%2C%20Bangladesh" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 hover:border-blue-400 transition-colors">
-                  <span class="text-xl">📍</span>
-                  <h3 class="mt-3 font-display font-bold text-base text-slate-900 dark:text-white">FixMate Support Office</h3>
-                  <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Level 4, House 18, Road 27, Dhanmondi, Dhaka 1209, Bangladesh</p>
-                  <p class="mt-2 text-xs font-semibold text-blue-600 dark:text-blue-400">View location on map ↗</p>
-                </a>
-              </div>
-            </div>
+        <!-- Links to dedicated Blog and Contact pages -->
+        <section class="bg-slate-50 dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">FixMate Insights</p>
+              <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-2">Repair Tips & Practical Guides</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Read practical advice for devices, appliances and safer repair decisions.</p>
+              <button id="homeBlogPageBtn" type="button" class="mt-5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-sm font-bold text-white">Visit the Blog →</button>
+            </article>
+            <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">We're here to help</p>
+              <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-2">Contact FixMate Support</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Find support phone, email and office location on our contact page.</p>
+              <button id="homeContactPageBtn" type="button" class="mt-5 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-blue-500">Contact Us →</button>
+            </article>
           </div>
         </section>
 
@@ -1724,7 +1701,7 @@
 
             <!-- Responsive Grid (3 cards per row on desktop, 2 on tablet, 1 on mobile) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              ${paginated.map(renderServiceCard).join('')}
+              ${(() => { const usedImages = new Set(); return paginated.map(srv => renderServiceCard(srv, { usedImages })).join(''); })()}
             </div>
 
             <!-- Server-Side Pagination Controls (Optional Req #4) -->
@@ -2014,6 +1991,99 @@
     // ----------------------------------------------------------------------------
     // 5.5 AUTHENTICATION PAGES (/sign-in & /sign-up)
     // ----------------------------------------------------------------------------
+    function renderBlogPage() {
+      const articles = [
+        { category: 'DEVICE CARE', title: 'Before You Book: 5 Checks for a Reliable Phone Repair', description: 'A practical checklist for choosing a repair professional and protecting your device before handing it over.', image: IMG_SRV_113, alt: 'Tablet and smartphone repair work', time: '5 MIN READ', points: ['Ask for a clear diagnosis before approving any work.', 'Confirm whether replacement parts are original, service-pack or compatible.', 'Get the repair price and any possible extra charges explained in advance.', 'Check the warranty period and what it covers.', 'Test the display, charging, cameras, buttons and other affected features before leaving.'] },
+        { category: 'HOME APPLIANCES', title: 'AC Warning Signs You Should Not Ignore', description: 'Weak cooling, unusual noise, water leaks and rising energy use can point to an AC issue that needs attention.', image: IMG_SRV_110, alt: 'Air conditioner service and repair', time: '4 MIN READ', points: ['Warm air or noticeably weaker cooling can indicate airflow or refrigerant problems.', 'Water dripping indoors may point to a blocked drain line or frozen coil.', 'Grinding, buzzing or repeated clicking should be checked rather than ignored.', 'A sudden increase in energy use may signal inefficient operation.', 'Switch the unit off and seek qualified help if you notice burning smells or electrical symptoms.'] },
+        { category: 'CUSTOMER GUIDE', title: 'Why Paying After the Repair Makes a Difference', description: 'Understand how clear requests, progress updates and a confirmed final bill create a more transparent repair experience.', image: IMG_SRV_104, alt: 'Home appliance repair inspection', time: '3 MIN READ', points: ['The customer can explain the fault before a technician accepts the request.', 'The repair status shows whether the job is requested, accepted, in progress or completed.', 'The technician confirms the final amount when the repair is complete.', 'Payment is unlocked only after completion, so the customer can review the outcome first.', 'Keep the booking details and payment receipt for future reference.'] }
+      ];
+      return \`
+        <div class="w-full">
+          <section class="bg-slate-950 text-white py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-300">The FixMate Journal</p>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-3 max-w-3xl">Practical advice for smarter repairs.</h1>
+              <p class="text-slate-300 mt-4 max-w-2xl leading-relaxed">Guides for taking care of your devices, understanding common appliance problems and making confident repair decisions.</p>
+            </div>
+          </section>
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+              <div><p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Latest guides</p><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">Repair knowledge, made useful</h2></div>
+              <span class="text-xs text-slate-500 dark:text-slate-400">From the FixMate team</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              \${articles.map(article => \`
+                <article class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col">
+                  <img src="\${article.image}" alt="\${escapeHtml(article.alt)}" loading="lazy" decoding="async" class="w-full h-52 object-cover" />
+                  <div class="p-6 flex flex-col flex-1">
+                    <p class="text-[11px] font-bold tracking-wider text-blue-600 dark:text-blue-400">\${article.category} · \${article.time}</p>
+                    <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-3 leading-snug">\${article.title}</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">\${article.description}</p>
+                    <details class="mt-5 group">
+                      <summary class="cursor-pointer text-sm font-bold text-blue-600 dark:text-blue-400">Read the guide <span class="inline-block transition-transform group-open:rotate-90">→</span></summary>
+                      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 list-disc pl-5">
+                        \${article.points.map(point => \`<li>\${point}</li>\`).join('')}
+                      </ul>
+                    </details>
+                  </div>
+                </article>
+              \`).join('')}
+            </div>
+            <div class="mt-12 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div><h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Need a technician instead of another checklist?</h2><p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Browse available FixMate repair services.</p></div>
+              <button id="blogPageBrowseServicesBtn" type="button" class="shrink-0 rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-bold text-white">Browse services →</button>
+            </div>
+          </section>
+        </div>
+      \`;
+    }
+
+    function renderContactPage() {
+      return \`
+        <div class="w-full">
+          <section class="bg-slate-950 text-white py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-300">Contact & Support</p>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-3 max-w-3xl">Need help with a repair?</h1>
+              <p class="text-slate-300 mt-4 max-w-2xl leading-relaxed">Reach the FixMate support team for help with service coverage, booking steps or an existing repair request.</p>
+            </div>
+          </section>
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+              <div class="lg:col-span-2">
+                <div class="rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white p-7 sm:p-8 h-full">
+                  <span class="text-3xl">🛠️</span>
+                  <h2 class="font-display font-extrabold text-2xl mt-5">We're ready to help.</h2>
+                  <p class="text-sm text-blue-100 mt-3 leading-relaxed">Choose the support channel that works best for you. For an existing booking, keep your FixMate ticket number nearby so the team can understand the request more quickly.</p>
+                  <div class="mt-8 space-y-3">
+                    <a href="tel:+8801711489210" class="flex items-center justify-between gap-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-3"><span><span class="block text-[10px] uppercase tracking-wider text-blue-100">24/7 Helpline</span><strong class="text-sm">+880 1711-489210</strong></span><span aria-hidden="true">↗</span></a>
+                    <a href="mailto:support@fixmate.com.bd" class="flex items-center justify-between gap-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-3"><span><span class="block text-[10px] uppercase tracking-wider text-blue-100">Email support</span><strong class="text-sm break-all">support@fixmate.com.bd</strong></span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-3 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"><span class="text-2xl">☎</span><h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">Call FixMate</h2><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Speak with the support team about bookings and repair assistance.</p><a href="tel:+8801711489210" class="inline-flex mt-4 text-sm font-bold text-blue-600 dark:text-blue-400">Call +880 1711-489210 →</a></article>
+                  <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"><span class="text-2xl">✉️</span><h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3">Email Support</h2><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Send your question or include the ticket number for an existing repair.</p><a href="mailto:support@fixmate.com.bd" class="inline-flex mt-4 text-sm font-bold text-blue-600 dark:text-blue-400">support@fixmate.com.bd →</a></article>
+                </div>
+                <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+                    <div><p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Visit the support office</p><h2 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-2">FixMate Support Office</h2><p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Level 4, House 18, Road 27,<br/>Dhanmondi, Dhaka 1209,<br/>Bangladesh</p></div>
+                    <span class="text-4xl">📍</span>
+                  </div>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Level%204%2C%20House%2018%2C%20Road%2027%2C%20Dhanmondi%2C%20Dhaka%201209%2C%20Bangladesh" target="_blank" rel="noopener noreferrer" class="inline-flex mt-5 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-blue-500">Open office location in Maps ↗</a>
+                </article>
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-6">
+                  <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Before contacting support</h2>
+                  <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5"><li>Keep your booking or ticket number ready, if you already placed a request.</li><li>Describe the device or appliance and the issue you are experiencing.</li><li>Do not share your password or payment card details with anyone.</li></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      \`;
+    }
+
     function renderSignInPage() {
       return `
         <div class="max-w-md mx-auto px-4 py-12 w-full">
@@ -4253,6 +4323,10 @@
         viewport.innerHTML = renderServiceDetailsPage();
       } else if (r === '/about') {
         viewport.innerHTML = renderAboutPage();
+      } else if (r === '/blog') {
+        viewport.innerHTML = renderBlogPage();
+      } else if (r === '/contact') {
+        viewport.innerHTML = renderContactPage();
       } else if (r === '/sign-in') {
         viewport.innerHTML = renderSignInPage();
       } else if (r === '/sign-up') {
@@ -4316,6 +4390,9 @@
       document.getElementById('blogExploreServicesBtn')?.addEventListener('click', () => {
         navigate('/services', { resetFilters: true });
       });
+      document.getElementById('homeBlogPageBtn')?.addEventListener('click', () => navigate('/blog'));
+      document.getElementById('homeContactPageBtn')?.addEventListener('click', () => navigate('/contact'));
+      document.getElementById('blogPageBrowseServicesBtn')?.addEventListener('click', () => navigate('/services', { resetFilters: true }));
 
       // Home Category Cards (/services?category=...)
       document.querySelectorAll('.home-cat-card').forEach(card => {
@@ -5143,8 +5220,8 @@
       document.getElementById('navLinkHome')?.addEventListener('click', () => navigate('/'));
       document.getElementById('navLinkServices')?.addEventListener('click', () => navigate('/services'));
       document.getElementById('navLinkAbout')?.addEventListener('click', () => navigate('/about'));
-      document.getElementById('navLinkBlog')?.addEventListener('click', () => navigateToHomeSection('blog'));
-      document.getElementById('navLinkContact')?.addEventListener('click', () => navigateToHomeSection('contact'));
+      document.getElementById('navLinkBlog')?.addEventListener('click', () => navigate('/blog'));
+      document.getElementById('navLinkContact')?.addEventListener('click', () => navigate('/contact'));
       document.getElementById('navLinkDashboardMain')?.addEventListener('click', () => {
         navigate(getRoleDashboardRoute(state.currentUser));
       });
@@ -5157,8 +5234,8 @@
       document.getElementById('mobLinkHome')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/'); });
       document.getElementById('mobLinkServices')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/services'); });
       document.getElementById('mobLinkAbout')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/about'); });
-      document.getElementById('mobLinkBlog')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigateToHomeSection('blog'); });
-      document.getElementById('mobLinkContact')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigateToHomeSection('contact'); });
+      document.getElementById('mobLinkBlog')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/blog'); });
+      document.getElementById('mobLinkContact')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/contact'); });
       document.getElementById('mobLinkDashboard')?.addEventListener('click', () => {
         mobDrawer?.classList.add('hidden');
         navigate(getRoleDashboardRoute(state.currentUser));
