@@ -1997,7 +1997,7 @@
         { category: 'HOME APPLIANCES', icon: '❄️', title: 'AC Warning Signs You Should Not Ignore', description: 'Weak cooling, unusual noise, water leaks and rising energy use can point to an AC issue that needs attention.', time: '4 MIN READ', points: ['Warm air or noticeably weaker cooling can indicate airflow or refrigerant problems.', 'Water dripping indoors may point to a blocked drain line or frozen coil.', 'Grinding, buzzing or repeated clicking should be checked rather than ignored.', 'A sudden increase in energy use may signal inefficient operation.', 'Switch the unit off and seek qualified help if you notice burning smells or electrical symptoms.'] },
         { category: 'CUSTOMER GUIDE', icon: '✓', title: 'Why Paying After the Repair Makes a Difference', description: 'Understand how clear requests, progress updates and a confirmed final bill create a more transparent repair experience.', time: '3 MIN READ', points: ['The customer can explain the fault before a technician accepts the request.', 'The repair status shows whether the job is requested, accepted, in progress or completed.', 'The technician confirms the final amount when the repair is complete.', 'Payment is unlocked only after completion, so the customer can review the outcome first.', 'Keep the booking details and payment receipt for future reference.'] }
       ];
-      return \`
+      return `
         <div class="w-full">
           <section class="bg-slate-950 text-white py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2012,22 +2012,22 @@
               <span class="text-xs text-slate-500 dark:text-slate-400">From the FixMate team</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              \${articles.map(article => \`
+              ${articles.map(article => `
                 <article class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col">
-                  <div class="h-36 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950/60 dark:to-slate-800"><span class="text-5xl" aria-hidden="true">\${article.icon}</span></div>
+                  <div class="h-36 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950/60 dark:to-slate-800"><span class="text-5xl" aria-hidden="true">${article.icon}</span></div>
                   <div class="p-6 flex flex-col flex-1">
-                    <p class="text-[11px] font-bold tracking-wider text-blue-600 dark:text-blue-400">\${article.category} · \${article.time}</p>
-                    <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-3 leading-snug">\${article.title}</h2>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">\${article.description}</p>
+                    <p class="text-[11px] font-bold tracking-wider text-blue-600 dark:text-blue-400">${article.category} · ${article.time}</p>
+                    <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-3 leading-snug">${article.title}</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">${article.description}</p>
                     <details class="mt-5 group">
                       <summary class="cursor-pointer text-sm font-bold text-blue-600 dark:text-blue-400">Read the guide <span class="inline-block transition-transform group-open:rotate-90">→</span></summary>
                       <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 list-disc pl-5">
-                        \${article.points.map(point => \`<li>\${point}</li>\`).join('')}
+                        ${article.points.map(point => `<li>${point}</li>`).join('')}
                       </ul>
                     </details>
                   </div>
                 </article>
-              \`).join('')}
+              `).join('')}
             </div>
             <div class="mt-12 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div><h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">Need a technician instead of another checklist?</h2><p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Browse available FixMate repair services.</p></div>
@@ -2035,11 +2035,11 @@
             </div>
           </section>
         </div>
-      \`;
+      `;
     }
 
     function renderContactPage() {
-      return \`
+      return `
         <div class="w-full">
           <section class="bg-slate-950 text-white py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2081,7 +2081,7 @@
             </div>
           </section>
         </div>
-      \`;
+      `;
     }
 
     function renderSignInPage() {
