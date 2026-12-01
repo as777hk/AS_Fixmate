@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description,
   applicationName: "FixMate",
   icons: {
-    icon: [{ url: "/fixmate-brand-icon.svg?v=2", type: "image/svg+xml" }],
-    shortcut: ["/fixmate-brand-icon.svg?v=2"],
+    icon: [{ url: "/fixmate-brand-icon.svg?v=3", type: "image/svg+xml" }],
+    shortcut: ["/fixmate-brand-icon.svg?v=3"],
   },
   openGraph: {
     title,
