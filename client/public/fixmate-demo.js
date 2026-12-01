@@ -4300,6 +4300,9 @@
       document.getElementById('homeViewAllServicesBtn')?.addEventListener('click', () => {
         navigate('/services', { resetFilters: true });
       });
+      document.getElementById('blogExploreServicesBtn')?.addEventListener('click', () => {
+        navigate('/services', { resetFilters: true });
+      });
 
       // Home Category Cards (/services?category=...)
       document.querySelectorAll('.home-cat-card').forEach(card => {
@@ -5253,7 +5256,6 @@
 
       // Code & Deploy Guide Modal
       document.getElementById('btnOpenCodeModal')?.addEventListener('click', openCodeAndDeployModal);
-      document.getElementById('blogExploreServicesBtn')?.addEventListener('click', () => navigate('/services'));
 
       // Reset Demo Data Button
       document.getElementById('btnResetDemoData')?.addEventListener('click', async () => {
