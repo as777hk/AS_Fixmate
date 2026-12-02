@@ -4468,13 +4468,13 @@
           'View repair service details, technician information and booking options on FixMate.';
         page = {
           title: name + ' | ' + category + ' in Dhaka | FixMate',
-          description: String(description).replace(/\\s+/g, ' ').slice(0, 160),
+          description: String(description).replace(/\s+/g, ' ').slice(0, 160),
           schema: {
             '@context': 'https://schema.org',
             '@type': 'Service',
             name,
             serviceType: category,
-            description: String(description).replace(/\\s+/g, ' ').slice(0, 500),
+            description: String(description).replace(/\s+/g, ' ').slice(0, 500),
             provider: { '@type': 'Organization', name: 'FixMate', url: siteUrl },
             areaServed: { '@type': 'City', name: 'Dhaka' },
             url: siteUrl + path
@@ -5346,7 +5346,7 @@
       window.__FIXMATE_DEMO_BOOTED__ = true;
       // Remove obsolete test-only view buttons even when an older cached shell is served.
       document.querySelectorAll('button, [role="button"], a').forEach(control => {
-        const label = (control.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+        const label = (control.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
         if (label === 'loading state' || label === '404 view') control.remove();
       });
       document.getElementById('skeletonLoaderView')?.remove();
