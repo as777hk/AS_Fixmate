@@ -4345,6 +4345,194 @@
       fixMateCardThemeObserver.observe(document.body, { childList: true, subtree: true });
     }
 
+    function setFixMateMeta(name, content, attribute = 'name') {
+      let node = document.head.querySelector(`meta[${attribute}="${name}"]`);
+      if (!node) {
+        node = document.createElement('meta');
+        node.setAttribute(attribute, name);
+        document.head.appendChild(node);
+      }
+      node.setAttribute('content', content);
+    }
+
+    function applyFixMatePageMetadata(route) {
+      const siteUrl = 'https://as-fixmate.vercel.app';
+      const selectedService = route === '/services/[id]'
+        ? (state.services || []).find(item =>
+            String(item._id || item.id || item.serviceId) === String(state.selectedServiceId)
+          )
+        : null;
+
+      const pageMap = {
+        '/': {
+          title: 'FixMate — Trusted device & home appliance repair in Dhaka',
+          description: 'Find reviewed phone, laptop, AC and home appliance repair services in Dhaka. Follow repair progress and pay only after the work is complete.',
+          schema: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Organization',
+                '@id': siteUrl + '/#organization',
+                name: 'FixMate',
+                url: siteUrl,
+                description: 'Repair service marketplace connecting customers with reviewed device and home appliance technicians in Bangladesh.'
+              },
+              {
+                '@type': 'WebSite',
+                '@id': siteUrl + '/#website',
+                name: 'FixMate',
+                url: siteUrl,
+                publisher: { '@id': siteUrl + '/#organization' },
+                inLanguage: 'en'
+              }
+            ]
+          }
+        },
+        '/services': {
+          title: 'Phone, Laptop & Appliance Repair Services in Dhaka | FixMate',
+          description: 'Browse reviewed smartphone, laptop, AC, refrigerator, TV, washing machine and electrical repair services in Dhaka. Compare options before booking.',
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Repair Services in Dhaka',
+            description: 'Browse available device and home appliance repair services on FixMate.',
+            url: siteUrl + '/services',
+            isPartOf: { '@id': siteUrl + '/#website' }
+          }
+        },
+        '/about': {
+          title: 'How FixMate Works | Pay-After-Service Repair Platform',
+          description: 'Learn how FixMate handles repair requests, technician acceptance, progress updates, completion and payment after the repair is finished.',
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'How FixMate Works',
+            description: 'How FixMate keeps repair requests, progress and pay-after-service payment transparent.',
+            url: siteUrl + '/about',
+            isPartOf: { '@id': siteUrl + '/#website' }
+          }
+        },
+        '/blog': {
+          title: 'FixMate Repair Guides | Phone, Laptop & Appliance Care',
+          description: 'Practical guides for choosing a phone repair professional, spotting AC warning signs and understanding transparent pay-after-service repairs.',
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'FixMate Repair Journal',
+            description: 'Practical phone, laptop and home appliance repair guides from FixMate.',
+            url: siteUrl + '/blog',
+            isPartOf: { '@id': siteUrl + '/#website' },
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Before You Book: 5 Checks for a Reliable Phone Repair' },
+                { '@type': 'ListItem', position: 2, name: 'AC Warning Signs You Should Not Ignore' },
+                { '@type': 'ListItem', position: 3, name: 'Why Paying After the Repair Makes a Difference' }
+              ]
+            }
+          }
+        },
+        '/contact': {
+          title: 'Contact FixMate Support | Repair Booking Help in Dhaka',
+          description: 'Contact FixMate support for service coverage, repair booking steps and existing repair requests by phone or email.',
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact FixMate Support',
+            description: 'Contact FixMate for help with repair services and bookings.',
+            url: siteUrl + '/contact',
+            mainEntity: {
+              '@type': 'Organization',
+              name: 'FixMate',
+              url: siteUrl,
+              contactPoint: {
+                '@type': 'ContactPoint',
+                telephone: '+8801711489210',
+                email: 'support@fixmate.com.bd',
+                contactType: 'customer support',
+                areaServed: 'BD'
+              }
+            }
+          }
+        }
+      };
+
+      let page = pageMap[route] || null;
+      let path = route;
+
+      if (route === '/services/[id]') {
+        path = window.location.pathname || '/services';
+        const name = selectedService?.title || selectedService?.name || selectedService?.serviceName || 'Device Repair Service';
+        const category = selectedService?.category || selectedService?.categoryName || 'Repair Service';
+        const description = selectedService?.description || selectedService?.overview ||
+          'View repair service details, technician information and booking options on FixMate.';
+        page = {
+          title: name + ' | ' + category + ' in Dhaka | FixMate',
+          description: String(description).replace(/\\s+/g, ' ').slice(0, 160),
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name,
+            serviceType: category,
+            description: String(description).replace(/\\s+/g, ' ').slice(0, 500),
+            provider: { '@type': 'Organization', name: 'FixMate', url: siteUrl },
+            areaServed: { '@type': 'City', name: 'Dhaka' },
+            url: siteUrl + path
+          }
+        };
+      }
+
+      const privatePage = route === '/sign-in' || route === '/sign-up' ||
+        route.startsWith('/dashboard') || route.startsWith('/payment');
+      if (!page) {
+        page = {
+          title: privatePage ? 'Member Access | FixMate' : 'FixMate — Trusted repair help, one click away',
+          description: 'Find reviewed device and home appliance repair services in Dhaka and pay only after the repair is complete.'
+        };
+      }
+
+      if (privatePage) {
+        path = route;
+        page.schema = null;
+      }
+
+      const canonicalPath = path.startsWith('/') ? path : '/';
+      const canonical = siteUrl + canonicalPath;
+      document.title = page.title;
+      setFixMateMeta('description', page.description);
+      setFixMateMeta('robots', privatePage ? 'noindex,follow' : 'index,follow');
+      setFixMateMeta('googlebot', privatePage ? 'noindex,follow' : 'index,follow');
+      setFixMateMeta('og:title', page.title, 'property');
+      setFixMateMeta('og:description', page.description, 'property');
+      setFixMateMeta('og:url', canonical, 'property');
+      setFixMateMeta('og:type', 'website', 'property');
+      setFixMateMeta('og:site_name', 'FixMate', 'property');
+      setFixMateMeta('twitter:card', 'summary', 'name');
+      setFixMateMeta('twitter:title', page.title, 'name');
+      setFixMateMeta('twitter:description', page.description, 'name');
+
+      let canonicalNode = document.head.querySelector('link[rel="canonical"]');
+      if (!canonicalNode) {
+        canonicalNode = document.createElement('link');
+        canonicalNode.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalNode);
+      }
+      canonicalNode.setAttribute('href', canonical);
+
+      let schemaNode = document.head.querySelector('script[data-fixmate-page-schema]');
+      if (page.schema && !privatePage) {
+        if (!schemaNode) {
+          schemaNode = document.createElement('script');
+          schemaNode.type = 'application/ld+json';
+          schemaNode.setAttribute('data-fixmate-page-schema', 'true');
+          document.head.appendChild(schemaNode);
+        }
+        schemaNode.textContent = JSON.stringify(page.schema);
+      } else if (schemaNode) {
+        schemaNode.remove();
+      }
+    }
+
     // ============================================================================
     // 9. MASTER APP RENDER & EVENT DELEGATION
     // ============================================================================
@@ -4355,6 +4543,7 @@
       viewport.setAttribute('aria-busy', 'false');
 
       const r = state.route;
+      applyFixMatePageMetadata(r);
       if (r === '/') {
         viewport.innerHTML = renderHomePage();
       } else if (r === '/services') {
