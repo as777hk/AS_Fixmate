@@ -1,3 +1,5 @@
+// Avoid a second full-page loading panel above server-rendered public routes.
+// The route content is streamed directly, so this boundary stays visually neutral.
 export default function Loading() {
-  return <main className="route-loading"><span className="loader-ring"/><p>Getting FixMate ready…</p></main>;
+  return null;
 }
