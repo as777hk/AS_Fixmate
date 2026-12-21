@@ -75,8 +75,8 @@ export default function HomePage() {
               <img
                 src="/images/fixmate-hero.jpg"
                 alt="Professional repair technician working on a household repair"
-                width={1200}
-                height={900}
+                width={880}
+                height={491}
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
@@ -131,8 +131,8 @@ export default function HomePage() {
             <img
               src="/images/home-appliance.jpg"
               alt="Home appliance prepared for professional repair"
-              width={1200}
-              height={800}
+              width={720}
+              height={537}
               loading="lazy"
               decoding="async"
               className="hm-about-image"
