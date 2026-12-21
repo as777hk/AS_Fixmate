@@ -140,7 +140,7 @@ export default function HomePage() {
               <span><CheckCircle2 size={17} /> Transparent service details</span>
               <span><CheckCircle2 size={17} /> Pay after completion</span>
             </div>
-            <div className="hm-about-actions"><Link href="/about" className="hm-btn hm-btn-navy">How FixMate works <ArrowUpRight size={16} /></Link><Link href="/services" className="hm-phone-link"><Wrench size={17} /> Find a service</Link></div>
+            <div className="hm-about-actions"><Link href="/about" className="hm-btn hm-btn-navy">About Us <ArrowUpRight size={16} /></Link><Link href="/services" className="hm-phone-link"><Wrench size={17} /> Find a service</Link></div>
           </div>
         </div>
       </section>
