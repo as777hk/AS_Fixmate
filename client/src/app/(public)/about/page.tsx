@@ -1,97 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, ClipboardList, CreditCard, Search, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowUpRight, Search, ShieldCheck, Wrench } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: { absolute: "How FixMate Works | Pay-After-Service Repair Platform" },
-  description: "Learn how FixMate handles repair requests, technician acceptance, job progress, completion and payment after the repair is finished.",
+  title: { absolute: "About FixMate | Trusted Repair Help in Dhaka" },
+  description: "Learn about FixMate, a repair-service platform that helps customers discover reviewed services, follow job progress and pay after completion.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "How FixMate Works | Pay-After-Service Repair Platform",
-    description: "See how repair requests, technician updates, completion and after-service payments work on FixMate.",
+    title: "About FixMate | Trusted Repair Help in Dhaka",
+    description: "Discover how FixMate makes repair services easier to find, follow and pay for after completion.",
     url: "https://as-fixmate.vercel.app/about",
     siteName: "FixMate",
     type: "website",
   },
-  twitter: {
-    card: "summary",
-    title: "How FixMate Works | Pay-After-Service Repair Platform",
-    description: "See how repair requests, technician updates, completion and after-service payments work on FixMate.",
-  },
 };
 
-const stages = [
-  { label: "Requested", detail: "The customer sends a repair request.", tone: "requested" },
-  { label: "Accepted", detail: "The technician accepts it, or rejects it.", tone: "accepted" },
-  { label: "In Progress", detail: "The technician starts working on the device.", tone: "progress" },
-  { label: "Completed", detail: "The job is done and the final price is set.", tone: "completed" },
-  { label: "Paid", detail: "The customer pays after the work is complete.", tone: "paid" }
-];
-
-const roles = [
-  { title: "Customers", text: "Browse approved services, explain the issue, follow each status update and pay only after the technician completes the repair.", icon: Search },
-  { title: "Technicians", text: "Publish service listings, respond to incoming requests, update job progress and set the final repair amount.", icon: Wrench },
-  { title: "Administrators", text: "Review service listings, manage account roles and monitor the platform’s bookings and payments.", icon: ShieldCheck }
+const audiences = [
+  { title: "Customers", text: "Browse reviewed services, explain the issue, follow booking updates and pay after the repair is complete.", icon: Search },
+  { title: "Technicians", text: "Publish service listings, respond to requests, manage assigned jobs and confirm the final repair amount.", icon: Wrench },
+  { title: "A clearer repair journey", text: "Service review, visible status updates and payment after completion help everyone understand the next step.", icon: ShieldCheck },
 ];
 
 export default function AboutPage() {
-  return <>
-    <section className="about-hero">
-      <div className="shell">
-        <span className="eyebrow">HOW FIXMATE WORKS</span>
-        <h1>How FixMate works</h1>
-        <p>A repair platform built around one idea: you should always know where your job is, and you pay only when it is done.</p>
-      </div>
-    </section>
-    <section className="reference-flow-section">
-      <div className="shell reference-flow-grid">
-        <div className="reference-flow-copy">
-          <h2>Every job follows the same steps</h2>
-          <p>A request is accepted or declined by the technician, then moves to in progress and completed. Only after that can it be paid. Steps cannot be skipped, and a request can only be cancelled while it is still waiting.</p>
-          <div className="reference-flow-note">Your booking timeline stays visible in your account, so you can see what has happened and what comes next.</div>
-          <Link href="/services" className="button button-primary" style={{ marginTop: 22 }}>Find a repair service <ArrowUpRight size={16}/></Link>
+  return (
+    <>
+      <section className="relative overflow-hidden bg-slate-950 py-16 text-white sm:py-20">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px]" />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-300">About FixMate</p>
+          <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">Repair help built around clarity and trust.</h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            FixMate helps people find device and home-appliance repair services, follow each job update and pay only after the repair is completed.
+          </p>
         </div>
-        <div className="reference-status-card">
-          {stages.map((stage) => <div className="reference-status-row" key={stage.label}>
-            <span className={`reference-status-pill reference-status-${stage.tone}`}>{stage.label}</span>
-            <p>{stage.detail}</p>
-          </div>)}
-        </div>
-      </div>
-    </section>
-    <section className="reference-roles-section">
-      <div className="shell">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">BUILT FOR EVERY ROLE</span>
-            <h2>One platform, three clear workspaces.</h2>
-            <p>Customers, technicians and administrators each get the tools and information needed for their part of the repair journey.</p>
+      </section>
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-600">What we do</p>
+          <h2 className="mt-3 text-2xl font-extrabold text-slate-950 sm:text-3xl">Make the repair process easier to understand.</h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            Finding a repair professional should not mean guessing about service details, job progress or when payment is due. FixMate brings service discovery, booking updates and the final payment step into one clear journey.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Customers can compare reviewed service listings, technicians can manage incoming work, and administrators can review services and monitor platform activity.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/how-it-works" className="inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700">
+              See how it works <ArrowUpRight size={16} className="ml-2" />
+            </Link>
+            <Link href="/services" className="inline-flex items-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50">
+              Explore services
+            </Link>
           </div>
         </div>
-        <div className="reference-roles-grid">
-          {roles.map(({ title, text, icon: Icon }) => <article className="reference-role-card" key={title}>
-            <span className="process-icon"><Icon size={20}/></span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </article>)}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {audiences.map(({ title, text, icon: Icon }, index) => (
+            <article key={title} className={index === 2 ? "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:col-span-2" : "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"}>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Icon size={20} /></span>
+              <h3 className="mt-3 font-bold text-slate-950">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
+            </article>
+          ))}
         </div>
-      </div>
-    </section>
-    <section className="content-section">
-      <div className="shell">
-        <div className="trust-panel">
-          <div className="trust-copy">
-            <span className="eyebrow">THE FIXMATE PRINCIPLE</span>
-            <h2>Work first. Payment after.</h2>
-            <p>The technician sets the final amount when the work is completed. The customer can then pay through Stripe Checkout.</p>
-          </div>
-          <div className="trust-points">
-            <article className="trust-point"><ShieldCheck size={22}/><h3>Approved listings</h3><p>New and edited technician services are reviewed before publication.</p></article>
-            <article className="trust-point"><ClipboardList size={22}/><h3>Visible progress</h3><p>Every booking follows a controlled status pipeline.</p></article>
-            <article className="trust-point"><CreditCard size={22}/><h3>Pay after completion</h3><p>Payment is available only for completed, unpaid bookings.</p></article>
-          </div>
+      </section>
+      <section className="border-y border-slate-200 bg-slate-50 py-12">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
+          <div><p className="text-xs font-bold uppercase tracking-wider text-blue-600">01 · Discover</p><h2 className="mt-2 font-bold text-slate-950">Compare service details</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">Browse available repair categories and reviewed listings.</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-wider text-blue-600">02 · Track</p><h2 className="mt-2 font-bold text-slate-950">Follow repair progress</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">See when a request is accepted, in progress and completed.</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-wider text-blue-600">03 · Pay</p><h2 className="mt-2 font-bold text-slate-950">Pay after completion</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">Review the final amount and pay after the job is marked complete.</p></div>
         </div>
-      </div>
-    </section>
-  </>;
+      </section>
+    </>
+  );
 }
