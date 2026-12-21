@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FixMateDemoRuntime } from "@/components/fixmate-demo-root";
 import "./globals.css";
+import "./reference-home.css";
 
 const title = "FixMate — Trusted repair help, one click away";
 const description = "Find trusted device and home appliance repair professionals. Follow every repair step and pay only after the work is complete.";
@@ -52,9 +53,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5HV58Q9D"></script>
         <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());" }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preload" href="/fixmate-demo.js" as="script" fetchPriority="high" />
         <link rel="preload" href="/images/fixmate-hero.jpg" as="image" fetchPriority="high" />
       </head>
       <body className="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">

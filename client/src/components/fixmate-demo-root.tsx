@@ -18,8 +18,9 @@ export function FixMateDemoRuntime() {
 
     const script = document.createElement("script");
     script.id = "fixmate-demo-runtime";
-    script.src = "/fixmate-demo.js?v=20261202-route-seo-v2";
+    script.src = "/fixmate-demo.js?v=20261222-performance-v1";
     script.async = true;
+    script.fetchPriority = "low";
     script.onload = () => { script.dataset.loaded = "true"; };
     script.onerror = () => {
       const viewport = document.getElementById("appViewport");

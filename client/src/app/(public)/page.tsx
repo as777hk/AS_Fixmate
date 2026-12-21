@@ -73,8 +73,13 @@ export default function HomePage() {
           <div className="hm-hero-visual">
             <div className="hm-hero-image-frame">
               <img
-                src="https://images.pexels.com/photos/32588548/pexels-photo-32588548/free-photo-of-plumber-repairing-pipe-with-wrench-indoors.jpeg?auto=compress&cs=tinysrgb&w=1500"
-                alt="Professional plumber repairing a pipe with a wrench"
+                src="/images/fixmate-hero.jpg"
+                alt="Professional repair technician working on a household repair"
+                width={1200}
+                height={900}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="hm-hero-image"
               />
             </div>
@@ -124,8 +129,12 @@ export default function HomePage() {
         <div className="shell hm-about-grid">
           <div className="hm-about-visual">
             <img
-              src="https://images.pexels.com/photos/15124970/pexels-photo-15124970/free-photo-of-men-working-inside-a-house-under-repairs.jpeg?auto=compress&dpr=1&h=750&w=1260"
-              alt="Repair professional working on a home improvement project"
+              src="/images/home-appliance.jpg"
+              alt="Home appliance prepared for professional repair"
+              width={1200}
+              height={800}
+              loading="lazy"
+              decoding="async"
               className="hm-about-image"
             />
             <div className="hm-experience-card"><span className="hm-experience-icon"><ShieldCheck size={24} /></span><strong>Built around trust</strong><small>Clear service details at every step</small></div>

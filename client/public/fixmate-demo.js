@@ -1068,6 +1068,8 @@
         return;
       }
 
+      const viewport = document.getElementById('appViewport');
+      if (viewport) viewport.dataset.fixmateRuntime = 'true';
       state.route = route;
       writeBrowserLocation(route);
       saveState();
@@ -4606,6 +4608,10 @@
     // ============================================================================
     // 9. MASTER APP RENDER & EVENT DELEGATION
     // ============================================================================
+    function isServerRenderedPublicRoute(route) {
+      return ['/', '/services', '/about', '/how-it-works', '/blog', '/contact'].includes(route);
+    }
+
     function renderApp() {
       syncHeaderAndTheme();
       const viewport = document.getElementById('appViewport');
@@ -4613,6 +4619,19 @@
       viewport.setAttribute('aria-busy', 'false');
 
       const r = state.route;
+      // Keep the server-rendered public page in place on the first visit. The
+      // Next.js page already owns this viewport; replacing it with the legacy
+      // string-rendered view causes a visible layout shift after hydration.
+      if (
+        isServerRenderedPublicRoute(r) &&
+        viewport.dataset.fixmateRuntime !== 'true' &&
+        viewport.childElementCount > 0
+      ) {
+        viewport.setAttribute('aria-busy', 'false');
+        syncFixMateCardTheme(document);
+        installFixMateCardThemeObserver();
+        return;
+      }
       applyFixMatePageMetadata(r);
       if (r === '/') {
         viewport.innerHTML = renderHomePage();
