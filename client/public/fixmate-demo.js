@@ -989,7 +989,7 @@
       }
 
       const exactRoutes = [
-        '/', '/services', '/about', '/blog', '/contact', '/sign-in', '/sign-up',
+        '/', '/services', '/about', '/how-it-works', '/blog', '/contact', '/sign-in', '/sign-up',
         '/payment/success', '/payment/cancel', '/dashboard/profile'
       ];
       const validDashboardRole = segments.length >= 2 &&
@@ -1155,12 +1155,14 @@
         { id: 'navLinkHome', match: r => r === '/' },
         { id: 'navLinkServices', match: r => r.startsWith('/services') },
         { id: 'navLinkAbout', match: r => r === '/about' },
+        { id: 'navLinkHowItWorks', match: r => r === '/how-it-works' },
         { id: 'navLinkBlog', match: r => r === '/blog' },
         { id: 'navLinkContact', match: r => r === '/contact' },
         { id: 'navLinkDashboardMain', match: r => r.startsWith('/dashboard') },
         { id: 'mobLinkHome', match: r => r === '/' },
         { id: 'mobLinkServices', match: r => r.startsWith('/services') },
         { id: 'mobLinkAbout', match: r => r === '/about' },
+        { id: 'mobLinkHowItWorks', match: r => r === '/how-it-works' },
         { id: 'mobLinkBlog', match: r => r === '/blog' },
         { id: 'mobLinkContact', match: r => r === '/contact' },
         { id: 'mobLinkDashboard', match: r => r.startsWith('/dashboard') }
@@ -1950,15 +1952,65 @@
     }
 
     // ----------------------------------------------------------------------------
-    // 5.4 HOW IT WORKS / ABOUT PAGE (/about)
+    // 5.4 ABOUT US PAGE (/about) AND HOW IT WORKS PAGE (/how-it-works)
     // ----------------------------------------------------------------------------
     function renderAboutPage() {
+      return [
+        '<div class="w-full">',
+        '  <section class="relative overflow-hidden border-b border-slate-800 bg-slate-950 py-16 text-white sm:py-20">',
+        '    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px]"></div>',
+        '    <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">',
+        '      <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-300">About FixMate</p>',
+        '      <h1 class="mt-4 max-w-3xl font-display text-3xl font-extrabold leading-tight sm:text-5xl">Repair help built around clarity and trust.</h1>',
+        '      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">FixMate helps people find device and home-appliance repair services, follow each job update and pay only after the repair is completed.</p>',
+        '    </div>',
+        '  </section>',
+        '  <section class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">',
+        '    <div>',
+        '      <p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">What we do</p>',
+        '      <h2 class="mt-3 font-display text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">Make the repair process easier to understand.</h2>',
+        '      <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Finding a repair professional should not mean guessing about service details, job progress or when payment is due. FixMate brings service discovery, booking updates and the final payment step into one clear journey.</p>',
+        '      <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Customers can compare reviewed service listings, technicians can manage incoming work, and administrators can review services and monitor platform activity.</p>',
+        '      <div class="mt-6 flex flex-wrap gap-3">',
+        '        <a href="/how-it-works" class="inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700">See how it works <span class="ml-2">→</span></a>',
+        '        <a href="/services" class="inline-flex items-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Explore services</a>',
+        '      </div>',
+        '    </div>',
+        '    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">',
+        '      <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">',
+        '        <span class="text-2xl">🔎</span><h3 class="mt-3 font-bold text-slate-900 dark:text-white">For customers</h3>',
+        '        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Find a suitable service, send a repair request and keep track of its status.</p>',
+        '      </article>',
+        '      <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">',
+        '        <span class="text-2xl">🛠️</span><h3 class="mt-3 font-bold text-slate-900 dark:text-white">For technicians</h3>',
+        '        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Publish service listings, respond to requests and update repair progress.</p>',
+        '      </article>',
+        '      <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:col-span-2">',
+        '        <span class="text-2xl">🛡️</span><h3 class="mt-3 font-bold text-slate-900 dark:text-white">A clearer service journey</h3>',
+        '        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Service review, visible status changes and payment after completion help every participant understand what happens next.</p>',
+        '      </article>',
+        '    </div>',
+        '  </section>',
+        '  <section class="border-y border-slate-200 bg-slate-50 py-12 dark:border-slate-800 dark:bg-slate-900/50">',
+        '    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">',
+        '      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">',
+        '        <div><p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">01 · Discover</p><h3 class="mt-2 font-bold text-slate-900 dark:text-white">Compare service details</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Browse available repair categories and reviewed listings.</p></div>',
+        '        <div><p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">02 · Track</p><h3 class="mt-2 font-bold text-slate-900 dark:text-white">Follow repair progress</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">See when a request is accepted, in progress and completed.</p></div>',
+        '        <div><p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">03 · Pay</p><h3 class="mt-2 font-bold text-slate-900 dark:text-white">Pay after completion</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Review the final amount and pay after the job is marked complete.</p></div>',
+        '      </div>',
+        '    </div>',
+        '  </section>',
+        '</div>'
+      ].join('');
+    }
+
+    function renderHowItWorksPage() {
       return `
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-12">
           <div class="text-center max-w-3xl mx-auto">
-            <span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">How FixMate Works</span>
+            <span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">How It Works</span>
             <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-3">
-              Simple, Honest Device Repair Across Bangladesh
+              A clear repair journey, from request to payment
             </h1>
             <p class="text-slate-600 dark:text-slate-300 text-base mt-3 leading-relaxed">
               In Dhaka and across Bangladesh, customers struggle to find reliable repair specialists and often pay before any work is done. FixMate connects verified technicians with customers through a strict status pipeline where payment happens only after completion.
@@ -4401,14 +4453,32 @@
           }
         },
         '/about': {
-          title: 'How FixMate Works | Pay-After-Service Repair Platform',
-          description: 'Learn how FixMate handles repair requests, technician acceptance, progress updates, completion and payment after the repair is finished.',
+          title: 'About FixMate | Trusted Repair Help in Dhaka',
+          description: 'Learn about FixMate, a repair-service platform that helps customers discover reviewed services, follow job progress and pay after completion.',
           schema: {
             '@context': 'https://schema.org',
             '@type': 'AboutPage',
-            name: 'How FixMate Works',
-            description: 'How FixMate keeps repair requests, progress and pay-after-service payment transparent.',
+            name: 'About FixMate',
+            description: 'FixMate connects customers with reviewed device and home-appliance repair services and makes each repair journey easier to follow.',
             url: siteUrl + '/about',
+            isPartOf: { '@id': siteUrl + '/#website' }
+          }
+        },
+        '/how-it-works': {
+          title: 'How FixMate Works | Repair Booking and Pay-After-Service',
+          description: 'See how FixMate repair requests move through technician review, acceptance, active repair, completion and payment.',
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'HowTo',
+            name: 'How to book and track a repair with FixMate',
+            description: 'The FixMate repair journey from service discovery to payment after completion.',
+            step: [
+              { '@type': 'HowToStep', position: 1, name: 'Find a service', text: 'Browse available repair listings and compare service details.' },
+              { '@type': 'HowToStep', position: 2, name: 'Send a request', text: 'Choose a service, share the issue and submit the preferred appointment details.' },
+              { '@type': 'HowToStep', position: 3, name: 'Follow the repair', text: 'The technician accepts the request, moves the job to in progress and marks it completed when the repair is finished.' },
+              { '@type': 'HowToStep', position: 4, name: 'Pay after completion', text: 'Review the final amount and pay after the booking is marked completed.' }
+            ],
+            url: siteUrl + '/how-it-works',
             isPartOf: { '@id': siteUrl + '/#website' }
           }
         },
@@ -4552,6 +4622,8 @@
         viewport.innerHTML = renderServiceDetailsPage();
       } else if (r === '/about') {
         viewport.innerHTML = renderAboutPage();
+      } else if (r === '/how-it-works') {
+        viewport.innerHTML = renderHowItWorksPage();
       } else if (r === '/blog') {
         viewport.innerHTML = renderBlogPage();
       } else if (r === '/contact') {
@@ -5449,6 +5521,7 @@
       document.getElementById('navLinkHome')?.addEventListener('click', () => navigate('/'));
       document.getElementById('navLinkServices')?.addEventListener('click', () => navigate('/services'));
       document.getElementById('navLinkAbout')?.addEventListener('click', () => navigate('/about'));
+      document.getElementById('navLinkHowItWorks')?.addEventListener('click', () => navigate('/how-it-works'));
       document.getElementById('navLinkBlog')?.addEventListener('click', () => navigate('/blog'));
       document.getElementById('navLinkContact')?.addEventListener('click', () => navigate('/contact'));
       document.getElementById('navBtnBookRepair')?.addEventListener('click', () => navigate('/services'));
@@ -5478,6 +5551,7 @@
       document.getElementById('mobLinkHome')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/'); });
       document.getElementById('mobLinkServices')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/services'); });
       document.getElementById('mobLinkAbout')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/about'); });
+      document.getElementById('mobLinkHowItWorks')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/how-it-works'); });
       document.getElementById('mobLinkBlog')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/blog'); });
       document.getElementById('mobLinkContact')?.addEventListener('click', () => { mobDrawer?.classList.add('hidden'); navigate('/contact'); });
       document.getElementById('mobLinkDashboard')?.addEventListener('click', () => {
