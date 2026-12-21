@@ -3,9 +3,21 @@ import Link from "next/link";
 import { ArrowUpRight, ClipboardList, CreditCard, Search, ShieldCheck, Wrench } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About FixMate",
-  description: "Learn how FixMate helps customers find reviewed repair services, follow job progress and pay after a repair is completed.",
+  title: { absolute: "How FixMate Works | Pay-After-Service Repair Platform" },
+  description: "Learn how FixMate handles repair requests, technician acceptance, job progress, completion and payment after the repair is finished.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "How FixMate Works | Pay-After-Service Repair Platform",
+    description: "See how repair requests, technician updates, completion and after-service payments work on FixMate.",
+    url: "https://as-fixmate.vercel.app/about",
+    siteName: "FixMate",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "How FixMate Works | Pay-After-Service Repair Platform",
+    description: "See how repair requests, technician updates, completion and after-service payments work on FixMate.",
+  },
 };
 
 const stages = [
